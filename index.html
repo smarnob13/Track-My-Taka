@@ -4,24 +4,26 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Track My Taka | ট্র্যাক মাই টাকা</title>
-<!-- PWA Manifest & Full-Screen Mobile App Tags -->
-  <link rel="manifest" href="/manifest.json" />
+
+  <!-- PWA Manifest & Mobile App Meta Tags -->
+  <link rel="manifest" href="./manifest.json" />
   <meta name="theme-color" content="#047857" />
-  <link rel="icon" type="image/png" href="/icon.png" />
-  <link rel="apple-touch-icon" href="/icon.png" />
+  <link rel="icon" type="image/png" href="./icon.png" />
+  <link rel="apple-touch-icon" href="./icon.png" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Track My Taka" />
+
   <!-- Google Fonts: Baloo Da 2 for both English and Bangla -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
 
   <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
 
   <script>
     tailwind.config = {
@@ -29,7 +31,7 @@
       theme: {
         extend: {
           fontFamily: {
-            baloo: ['"Baloo Da 2"', 'cursive', 'sans-serif'],
+            baloo: ['"Baloo Da 2"', 'sans-serif'],
           },
           colors: {
             creme: {
@@ -41,6 +43,7 @@
             takaGreen: {
               50: '#ECFDF5',
               100: '#D1FAE5',
+              300: '#6EE7B7',
               400: '#34D399',
               500: '#10B981',
               600: '#059669',
@@ -57,16 +60,26 @@
           }
         }
       }
-    }
+    };
   </script>
 
   <style>
     * {
       font-family: 'Baloo Da 2', sans-serif;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     body {
       transition: background-color 0.35s ease, color 0.35s ease;
+      overflow-x: hidden;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
     }
 
     /* Custom Scrollbar */
@@ -87,7 +100,7 @@
 
     /* Glassmorphism Cards - Light Mode (Creme & Emerald) */
     .glass-card-light {
-      background: rgba(253, 251, 247, 0.9);
+      background: rgba(253, 251, 247, 0.92);
       backdrop-filter: blur(16px);
       border: 1px solid rgba(5, 150, 105, 0.18);
       box-shadow: 0 18px 40px -15px rgba(6, 78, 59, 0.1);
@@ -97,23 +110,39 @@
     .dark .glass-card-light {
       background: rgba(13, 21, 18, 0.92);
       backdrop-filter: blur(16px);
-      border: 1px solid rgba(52, 211, 153, 0.25);
+      border: 1px solid rgba(52, 211, 153, 0.22);
       box-shadow: 0 20px 45px -15px rgba(0, 0, 0, 0.75);
     }
 
     .hero-glow {
-      background: radial-gradient(circle at 50% 20%, rgba(16, 185, 129, 0.18), transparent 70%);
+      background: radial-gradient(circle at 50% 18%, rgba(16, 185, 129, 0.18), transparent 70%);
     }
 
     .dark .hero-glow {
-      background: radial-gradient(circle at 50% 20%, rgba(52, 211, 153, 0.16), transparent 70%);
+      background: radial-gradient(circle at 50% 18%, rgba(52, 211, 153, 0.16), transparent 70%);
     }
 
     .card-hover {
-      transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
     }
-    .card-hover:hover {
-      transform: translateY(-4px);
+    @media (hover: hover) {
+      .card-hover:hover {
+        transform: translateY(-4px);
+      }
+    }
+
+    .fade-slide-in {
+      animation: fadeSlideIn 0.28s ease-out forwards;
+    }
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
   </style>
 </head>
@@ -123,52 +152,50 @@
   <!-- AMBIENT GLOW -->
   <div class="fixed inset-0 pointer-events-none hero-glow z-0"></div>
 
-  <!-- STICKY TOP NAVIGATION BAR -->
-  <header class="sticky top-0 z-50 backdrop-blur-xl bg-creme-50/85 dark:bg-obsidian-900/85 border-b border-takaGreen-700/15 dark:border-takaGreen-400/20 transition-colors">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-3">
-      
+  <!-- STICKY TOP NAVIGATION BAR (Mobile-first, Clean Logout without Email) -->
+  <header class="sticky top-0 z-50 backdrop-blur-xl bg-creme-50/90 dark:bg-obsidian-900/90 border-b border-takaGreen-700/15 dark:border-takaGreen-400/20 transition-colors">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 min-h-[68px] sm:h-20 py-2 flex items-center justify-between gap-2">
+
       <!-- Brand Logo -->
-      <button onclick="app.navigateRoot()" class="flex items-center gap-3 text-left group focus:outline-none">
-        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-takaGreen-600 to-takaGreen-800 dark:from-takaGreen-400 dark:to-takaGreen-600 flex items-center justify-center text-creme-50 dark:text-obsidian-900 shadow-lg shadow-takaGreen-600/25 group-hover:scale-105 transition-transform">
-          <span class="text-2xl font-extrabold leading-none">৳</span>
+      <button type="button" onclick="app.navigateRoot()" class="flex items-center gap-2.5 sm:gap-3 text-left group focus:outline-none min-w-0">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 shrink-0 rounded-2xl bg-gradient-to-br from-takaGreen-600 to-takaGreen-800 dark:from-takaGreen-400 dark:to-takaGreen-600 flex items-center justify-center text-creme-50 dark:text-obsidian-900 shadow-lg shadow-takaGreen-600/25 group-hover:scale-105 transition-transform">
+          <span class="text-xl sm:text-2xl font-extrabold leading-none">৳</span>
         </div>
-        <div>
-          <span class="text-xl sm:text-2xl font-extrabold tracking-tight bg-gradient-to-r from-takaGreen-800 via-takaGreen-600 to-takaGreen-800 dark:from-takaGreen-300 dark:via-takaGreen-400 dark:to-emerald-200 bg-clip-text text-transparent block leading-none" data-i18n="appName">
+        <div class="min-w-0">
+          <span class="text-lg sm:text-2xl font-extrabold tracking-tight bg-gradient-to-r from-takaGreen-800 via-takaGreen-600 to-takaGreen-800 dark:from-takaGreen-300 dark:via-takaGreen-400 dark:to-emerald-200 bg-clip-text text-transparent block leading-tight truncate" data-i18n="appName">
             Track My Taka
           </span>
-          <span class="text-xs font-medium text-takaGreen-700/80 dark:text-takaGreen-400/80 block mt-0.5" data-i18n="taglineMini">
-            Personal Daily & Monthly Taka Ledger
+          <span class="hidden sm:block text-xs font-medium text-takaGreen-700/80 dark:text-takaGreen-400/80 mt-0.5 truncate" data-i18n="taglineMini">
+            Personal Daily &amp; Monthly Taka Ledger
           </span>
         </div>
       </button>
 
-      <!-- Top Right Controls: User Pill, Language Toggle, Dark/Light Mode Toggle -->
-      <div class="flex items-center gap-2 sm:gap-3">
-        
-        <!-- User Account Status Badge (Shown when logged in) -->
-        <div id="userStatusContainer" class="hidden items-center gap-2 bg-creme-200/80 dark:bg-obsidian-700/90 border border-takaGreen-700/20 dark:border-takaGreen-400/25 px-3 py-1.5 rounded-full">
-          <span class="w-2.5 h-2.5 rounded-full bg-takaGreen-500 animate-pulse"></span>
-          <span id="navUserEmail" class="text-xs sm:text-sm font-semibold max-w-[120px] sm:max-w-[180px] truncate"></span>
-          <button onclick="app.handleLogout()" class="text-xs font-bold text-red-600 dark:text-red-400 hover:underline ml-1 flex items-center gap-1" title="Log Out">
-            <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
-            <span class="hidden md:inline" data-i18n="logoutBtn">Logout</span>
-          </button>
-        </div>
+      <!-- Top Right Controls: Logout Button (No Email), Language Toggle, Theme Toggle -->
+      <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
 
-        <!-- Language Switcher Icon Button (English / বাংলা) -->
-        <button id="langToggleBtn" onclick="app.toggleLanguage()" 
-          class="flex items-center gap-2 px-3.5 py-2.5 rounded-xl font-bold text-sm bg-creme-200/90 hover:bg-creme-300/80 dark:bg-obsidian-700 dark:hover:bg-obsidian-800 text-takaGreen-900 dark:text-takaGreen-300 border border-takaGreen-700/20 dark:border-takaGreen-400/30 transition-all shadow-sm"
+        <!-- Clean Logout Button (Shown only when logged in; no email displayed) -->
+        <button id="userLogoutBtn" type="button" onclick="app.handleLogout()"
+          class="hidden items-center gap-1.5 px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-red-500/10 hover:bg-red-500/20 text-red-600 dark:text-red-400 border border-red-500/25 transition-all shadow-sm"
+          title="Log Out">
+          <i data-lucide="log-out" class="w-4 h-4"></i>
+          <span data-i18n="logoutBtn">Logout</span>
+        </button>
+
+        <!-- Language Switcher Button (English / বাংলা) -->
+        <button id="langToggleBtn" type="button" onclick="app.toggleLanguage()"
+          class="flex items-center gap-1.5 sm:gap-2 px-2.5 py-2 sm:px-3.5 sm:py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-creme-200/90 hover:bg-creme-300/80 dark:bg-obsidian-700 dark:hover:bg-obsidian-800 text-takaGreen-900 dark:text-takaGreen-300 border border-takaGreen-700/20 dark:border-takaGreen-400/30 transition-all shadow-sm"
           title="Switch Language (English / বাংলা)">
           <i data-lucide="languages" class="w-4 h-4 text-takaGreen-700 dark:text-takaGreen-400"></i>
           <span id="langBadgeText">বাংলা</span>
         </button>
 
-        <!-- Dark / Light Mode Icon Button -->
-        <button id="themeToggleBtn" onclick="app.toggleTheme()" 
-          class="p-2.5 rounded-xl bg-creme-200/90 hover:bg-creme-300/80 dark:bg-obsidian-700 dark:hover:bg-obsidian-800 text-takaGreen-900 dark:text-takaGreen-300 border border-takaGreen-700/20 dark:border-takaGreen-400/30 transition-all shadow-sm"
+        <!-- Dark / Light Mode Button -->
+        <button id="themeToggleBtn" type="button" onclick="app.toggleTheme()"
+          class="p-2 sm:p-2.5 rounded-xl bg-creme-200/90 hover:bg-creme-300/80 dark:bg-obsidian-700 dark:hover:bg-obsidian-800 text-takaGreen-900 dark:text-takaGreen-300 border border-takaGreen-700/20 dark:border-takaGreen-400/30 transition-all shadow-sm"
           title="Toggle Dark / Light Mode">
-          <i id="themeIconSun" data-lucide="sun" class="w-5 h-5 hidden text-takaGreen-400"></i>
-          <i id="themeIconMoon" data-lucide="moon" class="w-5 h-5 text-takaGreen-800"></i>
+          <i id="themeIconSun" data-lucide="sun" class="w-4 h-4 sm:w-5 sm:h-5 hidden text-takaGreen-400"></i>
+          <i id="themeIconMoon" data-lucide="moon" class="w-4 h-4 sm:w-5 sm:h-5 text-takaGreen-800"></i>
         </button>
 
       </div>
@@ -176,176 +203,193 @@
   </header>
 
   <!-- MAIN CONTENT CONTAINER -->
-  <main class="flex-1 relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+  <main class="flex-1 relative z-10 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-8">
 
-    <!-- BREADCRUMB NAVIGATION BAR (Visible inside Months -> Days -> Day Input) -->
-    <nav id="breadcrumbBar" class="hidden mb-6 glass-card-light rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-      <div id="breadcrumbTrail" class="flex flex-wrap items-center gap-2 text-sm sm:text-base font-bold">
+    <!-- BREADCRUMB NAVIGATION BAR (Clean — No "Cloud Connected" text) -->
+    <nav id="breadcrumbBar" class="hidden mb-5 sm:mb-6 glass-card-light rounded-2xl px-3.5 sm:px-4 py-2.5 sm:py-3">
+      <div id="breadcrumbTrail" class="flex flex-wrap items-center gap-1.5 sm:gap-2 text-xs sm:text-sm md:text-base font-bold">
         <!-- Populated dynamically -->
-      </div>
-      <div class="flex items-center gap-2 text-xs sm:text-sm font-semibold text-takaGreen-700 dark:text-takaGreen-400">
-        <i data-lucide="cloud-check" class="w-4 h-4"></i>
-        <span id="syncIndicatorText" data-i18n="cloudSynced">Synced across devices</span>
       </div>
     </nav>
 
     <!-- ==========================================
-         VIEW 1: HOME PAGE (HERO + CREATIVE STORY + AUTH + CREDIT)
+         VIEW 1: HOME PAGE
+         Full-width Hero Description First -> Auth Action Buttons & Expandable Forms Below
          ========================================== -->
-    <section id="viewHome" class="space-y-12">
-      
-      <!-- Hero Banner with External Visuals & Big Title -->
-      <div class="relative rounded-3xl overflow-hidden border border-takaGreen-700/20 dark:border-takaGreen-400/25 shadow-2xl">
-        <!-- Background Image from Unsplash -->
+    <section id="viewHome" class="space-y-8 sm:space-y-12">
+
+      <!-- FULL-WIDTH HERO BANNER (Fills initial laptop viewport cleanly) -->
+      <div class="relative rounded-3xl overflow-hidden border border-takaGreen-700/20 dark:border-takaGreen-400/25 shadow-2xl min-h-[72vh] flex flex-col justify-center">
+        <!-- Hero Background Image -->
         <div class="absolute inset-0">
-          <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1800&q=85" 
-               alt="Financial Planning Aesthetic" 
-               class="w-full h-full object-cover object-center opacity-25 dark:opacity-20 scale-105 transition-transform duration-1000" />
-          <div class="absolute inset-0 bg-gradient-to-r from-creme-100 via-creme-100/95 to-creme-100/75 dark:from-obsidian-900 dark:via-obsidian-900/95 dark:to-obsidian-900/80"></div>
+          <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1800&q=85"
+               alt="Financial Planning Aesthetic"
+               class="w-full h-full object-cover object-center opacity-20 dark:opacity-15" />
+          <div class="absolute inset-0 bg-gradient-to-br from-creme-100/95 via-creme-100/90 to-creme-200/80 dark:from-obsidian-900/95 dark:via-obsidian-900/90 dark:to-obsidian-800/85"></div>
         </div>
 
-        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 p-6 sm:p-10 lg:p-14 items-center">
-          
-          <!-- Left Column: Big Name + Creative Body Texts + Visual Showcase -->
-          <div class="lg:col-span-7 space-y-6">
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-takaGreen-600/15 dark:bg-takaGreen-400/15 border border-takaGreen-600/30 dark:border-takaGreen-400/30 text-takaGreen-800 dark:text-takaGreen-300 text-xs sm:text-sm font-bold">
-    <i data-lucide="sparkles" class="w-4 h-4"></i>
-            </div>
+        <div class="relative z-10 w-full max-w-5xl mx-auto px-5 py-10 sm:px-10 sm:py-14 lg:px-14 lg:py-16 space-y-6 sm:space-y-8 text-left sm:text-center">
 
-            <!-- App Name in BIG Letters -->
-            <h1 class="text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.05] text-takaGreen-900 dark:text-white">
+          <!-- App Name in BIG Letters (Sparkle icon badge removed as requested) -->
+          <div class="space-y-3">
+            <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.08] text-takaGreen-900 dark:text-white">
               <span data-i18n="heroTitleMain">Track My Taka</span>
-              <span class="block text-2xl sm:text-3xl lg:text-4xl font-bold text-takaGreen-600 dark:text-takaGreen-400 mt-2" data-i18n="heroTitleSub">
-                Every Taka Tells a Story. Make Yours Count.
-              </span>
             </h1>
-
-            <!-- Creative Unique Body Copy -->
-            <p class="text-base sm:text-lg lg:text-xl text-takaGreen-900/85 dark:text-creme-100/85 leading-relaxed font-medium" data-i18n="heroBody1">
-              From morning rickshaw fares and steaming cups of Tong-er cha to monthly grocery runs and late-night cravings - small daily Taka expenses quietly shape our financial future. Track My Taka turns cluttered mental math into a serene, visual daily habit.
+            <p class="text-xl sm:text-3xl lg:text-4xl font-bold text-takaGreen-600 dark:text-takaGreen-400 leading-snug" data-i18n="heroTitleSub">
+              Every Taka Tells a Story. Make Yours Count.
             </p>
-
-            <p class="text-sm sm:text-base text-takaGreen-800/80 dark:text-takaGreen-300/80 leading-relaxed" data-i18n="heroBody2">
-              Log each spend in seconds as your day unfolds. Watch your daily Taka sum automatically below, browse your interactive monthly calendar with totals beside every single date, and celebrate crystal-clear monthly clarity.
-            </p>
-
-            <!-- Mini Visual Gallery Strip on Home Page -->
-            <div class="grid grid-cols-3 gap-3 pt-2">
-              <div class="relative rounded-2xl overflow-hidden h-28 border border-takaGreen-700/20 dark:border-takaGreen-400/20 group">
-                <img src="https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=600&q=80" alt="Growing Savings" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
-                <div class="absolute inset-0 bg-gradient-to-t from-obsidian-900/80 via-obsidian-900/20 to-transparent flex items-end p-2.5">
-                  <span class="text-xs font-bold text-creme-50" data-i18n="galleryCap1">Daily Clarity</span>
-                </div>
-              </div>
-              <div class="relative rounded-2xl overflow-hidden h-28 border border-takaGreen-700/20 dark:border-takaGreen-400/20 group">
-                <img src="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=600&q=80" alt="Accurate Calendar" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
-                <div class="absolute inset-0 bg-gradient-to-t from-obsidian-900/80 via-obsidian-900/20 to-transparent flex items-end p-2.5">
-                  <span class="text-xs font-bold text-creme-50" data-i18n="galleryCap2">Smart Calendar</span>
-                </div>
-              </div>
-              <div class="relative rounded-2xl overflow-hidden h-28 border border-takaGreen-700/20 dark:border-takaGreen-400/20 group">
-                <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=600&q=80" alt="Cloud Synced" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
-                <div class="absolute inset-0 bg-gradient-to-t from-obsidian-900/80 via-obsidian-900/20 to-transparent flex items-end p-2.5">
-                  <span class="text-xs font-bold text-creme-50" data-i18n="galleryCap3">Instant Tracking</span>
-                </div>
-              </div>
-            </div>
           </div>
 
-          <!-- Right Column: Account Login / Registration Card -->
-          <div class="lg:col-span-5">
-            <div class="glass-card-light rounded-3xl p-6 sm:p-8 border-2 border-takaGreen-600/25 dark:border-takaGreen-400/30 shadow-xl relative overflow-hidden">
-              
-              <!-- Decorative Top Banner inside Auth Card (Solid Suitable Green Colour) -->
-              <div class="relative h-28 -mx-6 -mt-6 sm:-mx-8 sm:-mt-8 mb-6 overflow-hidden bg-gradient-to-r from-takaGreen-800 via-takaGreen-600 to-takaGreen-700 dark:from-takaGreen-900 dark:via-takaGreen-700 dark:to-takaGreen-800 flex items-end p-6">
-                <div class="flex items-center gap-2.5 text-creme-50">
-                  <i data-lucide="shield-check" class="w-6 h-6 text-takaGreen-300"></i>
-                  <span class="font-extrabold text-base sm:text-lg tracking-wide" data-i18n="appName">Track My Taka</span>
-                </div>
+          <!-- Creative Body Copy -->
+          <div class="max-w-3xl sm:mx-auto space-y-4">
+            <p class="text-base sm:text-lg lg:text-xl text-takaGreen-900/90 dark:text-creme-100/90 leading-relaxed font-medium" data-i18n="heroBody1">
+              From morning rickshaw fares and steaming cups of Tong-er cha to monthly grocery runs, freelance payouts, and allowances — every daily Taka earned and spent quietly shapes your financial future. Track My Taka turns cluttered mental math into a serene, visual daily habit.
+            </p>
+            <p class="text-sm sm:text-base lg:text-lg text-takaGreen-800/85 dark:text-takaGreen-300/85 leading-relaxed" data-i18n="heroBody2">
+              Log both your daily income and expenses in seconds. Watch your daily totals and net profit or loss calculate automatically below, browse your interactive monthly calendar, and enjoy crystal-clear monthly and yearly financial clarity.
+            </p>
+          </div>
+
+          <!-- ======================================================================
+               3 HOME PAGE VISUAL GALLERY IMAGES
+               To use your own 3 images on GitHub:
+               1. Put your 3 images (e.g. img1.jpg, img2.jpg, img3.jpg) in the same
+                  folder as index.html (or inside an images/ folder).
+               2. Replace the src="..." URL in each <img> tag below with:
+                  src="./img1.jpg", src="./img2.jpg", src="./img3.jpg"
+               ====================================================================== -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5 pt-2 sm:pt-4">
+
+            <!-- CUSTOM IMAGE 1: Daily Clarity -->
+            <div class="relative rounded-2xl overflow-hidden h-40 sm:h-44 lg:h-48 border border-takaGreen-700/20 dark:border-takaGreen-400/25 group shadow-md">
+              <img id="homeGalleryImg1"
+                   src="https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=800&q=80"
+                   alt="Daily Clarity"
+                   class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              <div class="absolute inset-0 bg-gradient-to-t from-obsidian-900/85 via-obsidian-900/25 to-transparent flex items-end p-4">
+                <span class="text-sm sm:text-base font-extrabold text-creme-50" data-i18n="galleryCap1">Daily Clarity</span>
               </div>
-
-              <!-- Mode Switch Tabs: Log In vs Create Account -->
-              <div class="grid grid-cols-2 gap-2 p-1.5 rounded-2xl bg-creme-200/90 dark:bg-obsidian-900/90 mb-6 border border-takaGreen-700/15 dark:border-takaGreen-400/20">
-                <button id="tabLoginBtn" onclick="app.switchAuthTab('login')" 
-                  class="py-2.5 px-4 rounded-xl font-bold text-sm transition-all bg-takaGreen-700 text-creme-50 dark:bg-takaGreen-400 dark:text-obsidian-900 shadow">
-                  <span data-i18n="loginTab">Log In</span>
-                </button>
-                <button id="tabSignupBtn" onclick="app.switchAuthTab('signup')" 
-                  class="py-2.5 px-4 rounded-xl font-bold text-sm transition-all text-takaGreen-900 dark:text-takaGreen-200 hover:bg-creme-300/50 dark:hover:bg-obsidian-700">
-                  <span data-i18n="signupTab">Create Account</span>
-                </button>
-              </div>
-
-              <h2 id="authCardHeading" class="text-2xl font-extrabold text-takaGreen-950 dark:text-white mb-1" data-i18n="welcomeBackTitle">
-                Log In to Your Taka Ledger
-              </h2>
-              <p id="authCardSubtext" class="text-xs sm:text-sm text-takaGreen-800/80 dark:text-takaGreen-300/80 mb-5" data-i18n="welcomeBackSub">
-                Access your saved months and daily Taka records from any device.
-              </p>
-
-              <!-- Alert / Feedback Box -->
-              <div id="authAlertBox" class="hidden mb-4 p-3.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2.5"></div>
-
-              <!-- Email & Password Form -->
-              <form id="authForm" onsubmit="app.handleAuthSubmit(event)" class="space-y-4">
-                <div>
-                  <label class="block text-xs sm:text-sm font-bold mb-1.5 text-takaGreen-900 dark:text-takaGreen-200" data-i18n="emailLabel">
-                    Email Address
-                  </label>
-                  <div class="relative">
-                    <i data-lucide="mail" class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-takaGreen-700 dark:text-takaGreen-400"></i>
-                    <input id="authEmailInput" type="email" required placeholder="you@example.com"
-                      class="w-full pl-10 pr-4 py-3 rounded-xl bg-creme-50 dark:bg-obsidian-900 border border-takaGreen-700/25 dark:border-takaGreen-400/30 text-takaGreen-950 dark:text-white placeholder:text-takaGreen-700/40 dark:placeholder:text-takaGreen-400/40 focus:outline-none focus:ring-2 focus:ring-takaGreen-500 font-semibold text-sm" />
-                  </div>
-                </div>
-
-                <div>
-                  <label class="block text-xs sm:text-sm font-bold mb-1.5 text-takaGreen-900 dark:text-takaGreen-200" data-i18n="passwordLabel">
-                    Password
-                  </label>
-                  <div class="relative">
-                    <i data-lucide="lock" class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-takaGreen-700 dark:text-takaGreen-400"></i>
-                    <input id="authPasswordInput" type="password" required minlength="4" placeholder="••••••••"
-                      class="w-full pl-10 pr-4 py-3 rounded-xl bg-creme-50 dark:bg-obsidian-900 border border-takaGreen-700/25 dark:border-takaGreen-400/30 text-takaGreen-950 dark:text-white placeholder:text-takaGreen-700/40 dark:placeholder:text-takaGreen-400/40 focus:outline-none focus:ring-2 focus:ring-takaGreen-500 font-semibold text-sm" />
-                  </div>
-                </div>
-
-                <button id="authSubmitBtn" type="submit" 
-                  class="w-full py-3.5 px-6 rounded-xl font-extrabold text-base bg-gradient-to-r from-takaGreen-700 to-takaGreen-600 hover:from-takaGreen-800 hover:to-takaGreen-700 dark:from-takaGreen-400 dark:to-takaGreen-500 dark:hover:from-takaGreen-300 dark:hover:to-takaGreen-400 text-creme-50 dark:text-obsidian-900 shadow-lg shadow-takaGreen-700/25 transition-all flex items-center justify-center gap-2">
-                  <span id="authSubmitBtnText" data-i18n="loginContinueBtn">Log In & Go to Months</span>
-                  <i data-lucide="arrow-right" class="w-5 h-5"></i>
-                </button>
-              </form>
-
             </div>
+
+            <!-- CUSTOM IMAGE 2: Smart Calendar -->
+            <div class="relative rounded-2xl overflow-hidden h-40 sm:h-44 lg:h-48 border border-takaGreen-700/20 dark:border-takaGreen-400/25 group shadow-md">
+              <img id="homeGalleryImg2"
+                   src="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=800&q=80"
+                   alt="Smart Calendar"
+                   class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              <div class="absolute inset-0 bg-gradient-to-t from-obsidian-900/85 via-obsidian-900/25 to-transparent flex items-end p-4">
+                <span class="text-sm sm:text-base font-extrabold text-creme-50" data-i18n="galleryCap2">Smart Calendar</span>
+              </div>
+            </div>
+
+            <!-- CUSTOM IMAGE 3: Instant Tracking -->
+            <div class="relative rounded-2xl overflow-hidden h-40 sm:h-44 lg:h-48 border border-takaGreen-700/20 dark:border-takaGreen-400/25 group shadow-md">
+              <img id="homeGalleryImg3"
+                   src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80"
+                   alt="Instant Tracking"
+                   class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              <div class="absolute inset-0 bg-gradient-to-t from-obsidian-900/85 via-obsidian-900/25 to-transparent flex items-end p-4">
+                <span class="text-sm sm:text-base font-extrabold text-creme-50" data-i18n="galleryCap3">Instant Tracking</span>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Quick Scroll Prompt to Auth Section -->
+          <div class="pt-2 flex justify-start sm:justify-center">
+            <button type="button" onclick="app.scrollToAuth()"
+              class="inline-flex items-center gap-2 px-6 py-3 rounded-2xl font-extrabold text-sm sm:text-base bg-takaGreen-700 hover:bg-takaGreen-800 dark:bg-takaGreen-400 dark:hover:bg-takaGreen-300 text-creme-50 dark:text-obsidian-900 shadow-lg shadow-takaGreen-700/25 transition-all">
+              <span data-i18n="getStartedBtn">Get Started</span>
+              <i data-lucide="arrow-down" class="w-4 h-4"></i>
+            </button>
           </div>
 
         </div>
       </div>
 
-      <!-- Bottom of First Page: S. M. Arnob Credit Section -->
-      <div class="glass-card-light rounded-3xl p-6 sm:p-8 border border-takaGreen-700/25 dark:border-takaGreen-400/30 relative overflow-hidden">
-        <div class="flex flex-col sm:flex-row items-center justify-between gap-6">
-          <div class="flex items-center gap-4 text-center sm:text-left flex-col sm:flex-row">
-           <img src="arnob.jpg" 
-     alt="S. M. Arnob" 
-     class="w-16 h-16 rounded-2xl object-cover border-2 border-takaGreen-600 dark:border-takaGreen-400 shadow-md" />
-            <div>
-              <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-takaGreen-600/15 dark:bg-takaGreen-400/15 text-takaGreen-800 dark:text-takaGreen-300 mb-1.5">
-                <i data-lucide="award" class="w-3.5 h-3.5"></i>
-                <span data-i18n="creatorBadge">Creator & Architect</span>
-              </span>
-              <h3 class="text-xl sm:text-2xl font-extrabold text-takaGreen-950 dark:text-white">
-                S. M. Arnob
-              </h3>
+      <!-- BELOW HERO: ACCOUNT ACCESS SECTION (2 Buttons First -> Reveal Form on Click) -->
+      <div id="authSectionWrapper" class="max-w-2xl mx-auto">
+        <div class="glass-card-light rounded-3xl p-6 sm:p-8 lg:p-10 border-2 border-takaGreen-600/25 dark:border-takaGreen-400/30 shadow-xl space-y-6">
+
+          <!-- Header -->
+          <div class="text-center space-y-2">
+            <div class="w-12 h-12 rounded-2xl bg-takaGreen-600/15 dark:bg-takaGreen-400/15 text-takaGreen-700 dark:text-takaGreen-400 flex items-center justify-center mx-auto">
+              <i data-lucide="shield-check" class="w-6 h-6"></i>
             </div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-takaGreen-950 dark:text-white" data-i18n="authChoiceHeading">
+              Access Your Taka Ledger
+            </h2>
+            <p class="text-xs sm:text-sm text-takaGreen-800/80 dark:text-takaGreen-300/80 max-w-md mx-auto" data-i18n="authChoiceSub">
+              Choose an option below to log in to your existing ledger or create a new account.
+            </p>
           </div>
 
-          <a href="mailto:smarnob13@gmail.com" 
-             class="px-5 py-3 rounded-xl font-bold text-sm bg-takaGreen-700 hover:bg-takaGreen-800 dark:bg-takaGreen-400 dark:hover:bg-takaGreen-300 text-creme-50 dark:text-obsidian-900 shadow-md transition-all flex items-center gap-2">
-            <i data-lucide="mail" class="w-4 h-4"></i>
-            <span>smarnob13@gmail.com</span>
-          </a>
+          <!-- Two Primary Action Buttons: Log In | Create Account -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+            <button id="chooseLoginBtn" type="button" onclick="app.openAuthPanel('login')"
+              class="py-4 px-5 rounded-2xl font-extrabold text-base border-2 border-takaGreen-700/30 dark:border-takaGreen-400/35 bg-creme-50 hover:bg-takaGreen-700 hover:text-creme-50 dark:bg-obsidian-800 dark:hover:bg-takaGreen-400 dark:hover:text-obsidian-900 text-takaGreen-900 dark:text-takaGreen-200 transition-all shadow-sm flex items-center justify-center gap-2.5">
+              <i data-lucide="log-in" class="w-5 h-5"></i>
+              <span data-i18n="loginTab">Log In</span>
+            </button>
+
+            <button id="chooseSignupBtn" type="button" onclick="app.openAuthPanel('signup')"
+              class="py-4 px-5 rounded-2xl font-extrabold text-base border-2 border-takaGreen-700/30 dark:border-takaGreen-400/35 bg-creme-50 hover:bg-takaGreen-700 hover:text-creme-50 dark:bg-obsidian-800 dark:hover:bg-takaGreen-400 dark:hover:text-obsidian-900 text-takaGreen-900 dark:text-takaGreen-200 transition-all shadow-sm flex items-center justify-center gap-2.5">
+              <i data-lucide="user-plus" class="w-5 h-5"></i>
+              <span data-i18n="signupTab">Create Account</span>
+            </button>
+          </div>
+
+          <!-- Expandable Auth Form Container (Hidden until user clicks Log In or Create Account) -->
+          <div id="authFormPanel" class="hidden pt-5 border-t border-takaGreen-700/15 dark:border-takaGreen-400/20 space-y-5 fade-slide-in">
+
+            <div>
+              <h3 id="authCardHeading" class="text-xl sm:text-2xl font-extrabold text-takaGreen-950 dark:text-white">
+                Log In to Your Taka Ledger
+              </h3>
+              <p id="authCardSubtext" class="text-xs sm:text-sm text-takaGreen-800/80 dark:text-takaGreen-300/80 mt-1">
+                Enter your registered email and password to continue.
+              </p>
+            </div>
+
+            <!-- Alert / Feedback Box -->
+            <div id="authAlertBox" class="hidden p-3.5 rounded-xl text-xs sm:text-sm font-bold flex items-start gap-2.5"></div>
+
+            <!-- Email & Password Form -->
+            <form id="authForm" onsubmit="app.handleAuthSubmit(event)" class="space-y-4">
+              <div>
+                <label for="authEmailInput" class="block text-xs sm:text-sm font-bold mb-1.5 text-takaGreen-900 dark:text-takaGreen-200" data-i18n="emailLabel">
+                  Email Address
+                </label>
+                <div class="relative">
+                  <i data-lucide="mail" class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-takaGreen-700 dark:text-takaGreen-400"></i>
+                  <input id="authEmailInput" type="email" required autocomplete="email" placeholder="you@example.com"
+                    class="w-full pl-10 pr-4 py-3 rounded-xl bg-creme-50 dark:bg-obsidian-900 border border-takaGreen-700/25 dark:border-takaGreen-400/30 text-takaGreen-950 dark:text-white placeholder:text-takaGreen-700/40 dark:placeholder:text-takaGreen-400/40 focus:outline-none focus:ring-2 focus:ring-takaGreen-500 font-semibold text-sm sm:text-base" />
+                </div>
+              </div>
+
+              <div>
+                <label for="authPasswordInput" class="block text-xs sm:text-sm font-bold mb-1.5 text-takaGreen-900 dark:text-takaGreen-200" data-i18n="passwordLabel">
+                  Password
+                </label>
+                <div class="relative">
+                  <i data-lucide="lock" class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-takaGreen-700 dark:text-takaGreen-400"></i>
+                  <input id="authPasswordInput" type="password" required minlength="4" autocomplete="current-password" placeholder="••••••••"
+                    class="w-full pl-10 pr-11 py-3 rounded-xl bg-creme-50 dark:bg-obsidian-900 border border-takaGreen-700/25 dark:border-takaGreen-400/30 text-takaGreen-950 dark:text-white placeholder:text-takaGreen-700/40 dark:placeholder:text-takaGreen-400/40 focus:outline-none focus:ring-2 focus:ring-takaGreen-500 font-semibold text-sm sm:text-base" />
+                  <button type="button" onclick="app.togglePasswordVisibility()" class="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-takaGreen-700/70 dark:text-takaGreen-400/70 hover:text-takaGreen-900 dark:hover:text-takaGreen-200" title="Show/Hide Password">
+                    <i id="pwdEyeIcon" data-lucide="eye" class="w-4 h-4"></i>
+                  </button>
+                </div>
+              </div>
+
+              <button id="authSubmitBtn" type="submit"
+                class="w-full py-3.5 px-6 rounded-xl font-extrabold text-base bg-gradient-to-r from-takaGreen-700 to-takaGreen-600 hover:from-takaGreen-800 hover:to-takaGreen-700 dark:from-takaGreen-400 dark:to-takaGreen-500 dark:hover:from-takaGreen-300 dark:hover:to-takaGreen-400 text-creme-50 dark:text-obsidian-900 shadow-lg shadow-takaGreen-700/25 transition-all flex items-center justify-center gap-2">
+                <span id="authSubmitBtnText" data-i18n="loginContinueBtn">Log In &amp; Go to Months</span>
+                <i data-lucide="arrow-right" class="w-5 h-5"></i>
+              </button>
+            </form>
+
+          </div>
+
         </div>
       </div>
 
@@ -354,47 +398,62 @@
 
     <!-- ==========================================
          VIEW 2: MONTHS PAGE (Home -> Months)
-         Shows all 12 calendar months with the Total Taka Amount beside each month
+         Shows Yearly Income, Expense, Net Profit/Loss + 12 Month Cards
          ========================================== -->
-    <section id="viewMonths" class="hidden space-y-8">
-      
-      <!-- Top Year Hero Banner with External Image -->
+    <section id="viewMonths" class="hidden space-y-6 sm:space-y-8">
+
+      <!-- Top Year Hero Banner (Fluid height so mobile never clips or overlaps) -->
       <div class="relative rounded-3xl overflow-hidden border border-takaGreen-700/20 dark:border-takaGreen-400/25 shadow-xl">
-        <img src="https://images.unsplash.com/photo-1554224154-26032ffc0d07?auto=format&fit=crop&w=1600&q=80" 
-             alt="Yearly Financial Overview" 
-             class="w-full h-56 sm:h-64 object-cover" />
-        <div class="absolute inset-0 bg-gradient-to-r from-obsidian-900/90 via-obsidian-900/75 to-obsidian-900/50 flex flex-col justify-between p-6 sm:p-8">
-          
-          <div class="flex flex-wrap items-center justify-between gap-4">
+        <img src="https://images.unsplash.com/photo-1554224154-26032ffc0d07?auto=format&fit=crop&w=1600&q=80"
+             alt="Yearly Financial Overview"
+             class="absolute inset-0 w-full h-full object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-br from-obsidian-900/92 via-obsidian-900/82 to-obsidian-900/70"></div>
+
+        <div class="relative z-10 p-5 sm:p-8 space-y-6">
+
+          <!-- Top Row: Step Pill + Year Selector -->
+          <div class="flex flex-wrap items-center justify-between gap-3">
             <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-takaGreen-500/20 border border-takaGreen-400/40 text-takaGreen-300 text-xs sm:text-sm font-bold backdrop-blur-md">
               <i data-lucide="calendar-range" class="w-4 h-4"></i>
               <span data-i18n="stepMonthsPill">Step 1 of 3 • Select a Month</span>
             </div>
 
-            <!-- Accurate Calendar Year Selector -->
-            <div class="flex items-center gap-2 bg-obsidian-900/80 border border-takaGreen-400/30 rounded-2xl p-1.5 backdrop-blur-md">
-              <button onclick="app.changeYear(-1)" class="p-2 rounded-xl hover:bg-takaGreen-500/20 text-takaGreen-300 transition-colors" title="Previous Year">
+            <div class="flex items-center gap-1.5 bg-obsidian-900/80 border border-takaGreen-400/30 rounded-2xl p-1 backdrop-blur-md">
+              <button type="button" onclick="app.changeYear(-1)" class="p-2 rounded-xl hover:bg-takaGreen-500/20 text-takaGreen-300 transition-colors" title="Previous Year">
                 <i data-lucide="chevron-left" class="w-5 h-5"></i>
               </button>
-              <span id="selectedYearDisplay" class="px-4 font-extrabold text-lg sm:text-xl text-white">2026</span>
-              <button onclick="app.changeYear(1)" class="p-2 rounded-xl hover:bg-takaGreen-500/20 text-takaGreen-300 transition-colors" title="Next Year">
+              <span id="selectedYearDisplay" class="px-3 sm:px-4 font-extrabold text-base sm:text-xl text-white tabular-nums">2026</span>
+              <button type="button" onclick="app.changeYear(1)" class="p-2 rounded-xl hover:bg-takaGreen-500/20 text-takaGreen-300 transition-colors" title="Next Year">
                 <i data-lucide="chevron-right" class="w-5 h-5"></i>
               </button>
             </div>
           </div>
 
-          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <div>
-              <h2 class="text-3xl sm:text-4xl font-extrabold text-white" data-i18n="monthsPageHeading">
-                Monthly Taka Overview
-              </h2>
-              <p class="text-sm sm:text-base text-creme-200/85 mt-1" data-i18n="monthsPageSub">
-                Every month shows your grand monthly Taka spent right beside the month name. Click any month to open its daily calendar.
-              </p>
+          <!-- Heading -->
+          <div>
+            <h2 class="text-2xl sm:text-4xl font-extrabold text-white" data-i18n="monthsPageHeading">
+              Monthly Taka Overview
+            </h2>
+            <p class="text-xs sm:text-base text-creme-200/85 mt-1 max-w-2xl" data-i18n="monthsPageSub">
+              Track your total income, expenses, and net profit or loss for every month. Tap any month to open its daily calendar.
+            </p>
+          </div>
+
+          <!-- Yearly 3-Card Financial Summary: Income | Expense | Net Profit/Loss -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
+            <div class="bg-emerald-500/20 border border-emerald-400/40 backdrop-blur-md rounded-2xl px-4 py-3.5">
+              <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-emerald-200 block" data-i18n="annualIncomeLabel">Total Year Income</span>
+              <span id="yearIncomeBadge" class="text-xl sm:text-2xl lg:text-3xl font-extrabold text-emerald-300 tabular-nums mt-0.5 block">+৳ 0</span>
             </div>
-            <div class="bg-takaGreen-500/20 border border-takaGreen-400/40 backdrop-blur-md rounded-2xl px-5 py-3 text-right">
-              <span class="text-xs font-bold uppercase tracking-wider text-takaGreen-300 block" data-i18n="annualTotalLabel">Total Year Spend</span>
-              <span id="yearGrandTotalBadge" class="text-2xl sm:text-3xl font-extrabold text-white">৳ 0</span>
+
+            <div class="bg-rose-500/20 border border-rose-400/40 backdrop-blur-md rounded-2xl px-4 py-3.5">
+              <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-rose-200 block" data-i18n="annualExpenseLabel">Total Year Expense</span>
+              <span id="yearExpenseBadge" class="text-xl sm:text-2xl lg:text-3xl font-extrabold text-rose-300 tabular-nums mt-0.5 block">-৳ 0</span>
+            </div>
+
+            <div id="yearNetCard" class="bg-white/10 border border-white/25 backdrop-blur-md rounded-2xl px-4 py-3.5">
+              <span id="yearNetLabel" class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-creme-200 block" data-i18n="annualNetLabel">Year Net Balance</span>
+              <span id="yearNetBadge" class="text-xl sm:text-2xl lg:text-3xl font-extrabold text-white tabular-nums mt-0.5 block">৳ 0</span>
             </div>
           </div>
 
@@ -402,8 +461,8 @@
       </div>
 
       <!-- 12 Calendar Months Grid -->
-      <div id="monthsGridContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <!-- Populated dynamically by JS with external images & total Taka beside each month -->
+      <div id="monthsGridContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+        <!-- Populated dynamically -->
       </div>
 
     </section>
@@ -411,20 +470,22 @@
 
     <!-- ==========================================
          VIEW 3: DAYS PAGE (Home -> Months -> Days)
-         Shows accurate calendar dates of the month with Total Taka beside each date
+         Shows Monthly Income, Expense, Net Profit/Loss + Accurate Calendar Grid
          ========================================== -->
-    <section id="viewDays" class="hidden space-y-8">
-      
-      <!-- Selected Month Banner with External Image & Total Monthly Taka -->
+    <section id="viewDays" class="hidden space-y-6 sm:space-y-8">
+
+      <!-- Selected Month Banner (Fluid height for mobile safety) -->
       <div class="relative rounded-3xl overflow-hidden border border-takaGreen-700/20 dark:border-takaGreen-400/25 shadow-xl">
-        <img id="daysHeaderImage" src="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=1600&q=80" 
-             alt="Month Banner" 
-             class="w-full h-56 sm:h-64 object-cover" />
-        <div class="absolute inset-0 bg-gradient-to-r from-obsidian-900/90 via-obsidian-900/75 to-obsidian-900/40 flex flex-col justify-between p-6 sm:p-8">
-          
+        <img id="daysHeaderImage" src="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=1600&q=80"
+             alt="Month Banner"
+             class="absolute inset-0 w-full h-full object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-br from-obsidian-900/92 via-obsidian-900/82 to-obsidian-900/65"></div>
+
+        <div class="relative z-10 p-5 sm:p-8 space-y-6">
+
           <div class="flex flex-wrap items-center justify-between gap-3">
-            <button onclick="app.goToMonthsView()" 
-              class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-creme-50/15 hover:bg-creme-50/25 border border-white/20 text-white text-xs sm:text-sm font-bold backdrop-blur-md transition-all">
+            <button type="button" onclick="app.goToMonthsView()"
+              class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-creme-50/15 hover:bg-creme-50/25 border border-white/20 text-white text-xs sm:text-sm font-bold backdrop-blur-md transition-all">
               <i data-lucide="arrow-left" class="w-4 h-4"></i>
               <span data-i18n="backToMonthsBtn">Back to All Months</span>
             </button>
@@ -435,96 +496,118 @@
             </div>
           </div>
 
-          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <div>
-              <h2 id="daysViewMonthTitle" class="text-3xl sm:text-5xl font-extrabold text-white">
-                October 2026
-              </h2>
-              <p class="text-sm sm:text-base text-creme-200/90 mt-1" data-i18n="daysPageSub">
-                Each day displays the total Taka spent right beside the date. Click any date to add or view daily expenses.
-              </p>
+          <div>
+            <h2 id="daysViewMonthTitle" class="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white">
+              December 2026
+            </h2>
+            <p class="text-xs sm:text-base text-creme-200/90 mt-1 max-w-2xl" data-i18n="daysPageSub">
+              Each day shows your income, expense, and net total. Tap any date to record or review transactions.
+            </p>
+          </div>
+
+          <!-- Monthly 3-Card Financial Summary -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
+            <div class="bg-emerald-500/20 border border-emerald-400/40 backdrop-blur-md rounded-2xl px-4 py-3.5">
+              <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-emerald-200 block" data-i18n="wholeMonthIncomeLabel">Whole Month Income</span>
+              <span id="daysViewMonthIncome" class="text-xl sm:text-2xl lg:text-3xl font-extrabold text-emerald-300 tabular-nums mt-0.5 block">+৳ 0</span>
             </div>
 
-            <!-- Whole Month Total Taka Summary Box -->
-            <div class="bg-takaGreen-500/25 border-2 border-takaGreen-400/50 backdrop-blur-md rounded-2xl px-6 py-3.5 text-right shadow-lg">
-              <span class="text-xs font-bold uppercase tracking-wider text-takaGreen-200 block" data-i18n="wholeMonthSpentLabel">Total Spent Whole Month</span>
-              <span id="daysViewMonthTotal" class="text-2xl sm:text-4xl font-extrabold text-white">৳ 0</span>
+            <div class="bg-rose-500/20 border border-rose-400/40 backdrop-blur-md rounded-2xl px-4 py-3.5">
+              <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-rose-200 block" data-i18n="wholeMonthExpenseLabel">Whole Month Expense</span>
+              <span id="daysViewMonthExpense" class="text-xl sm:text-2xl lg:text-3xl font-extrabold text-rose-300 tabular-nums mt-0.5 block">-৳ 0</span>
+            </div>
+
+            <div id="daysViewMonthNetCard" class="bg-white/10 border border-white/25 backdrop-blur-md rounded-2xl px-4 py-3.5">
+              <span id="daysViewMonthNetLabel" class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-creme-200 block" data-i18n="wholeMonthNetLabel">Month Net Balance</span>
+              <span id="daysViewMonthNet" class="text-xl sm:text-2xl lg:text-3xl font-extrabold text-white tabular-nums mt-0.5 block">৳ 0</span>
             </div>
           </div>
 
         </div>
       </div>
 
-      <!-- View Mode Switcher: Interactive Calendar Grid + List of Days with Taka Beside Date -->
-      <div class="flex flex-wrap items-center justify-between gap-4">
-        <h3 class="text-xl sm:text-2xl font-extrabold flex items-center gap-2">
-          <i data-lucide="calendar" class="w-6 h-6 text-takaGreen-600 dark:text-takaGreen-400"></i>
-          <span data-i18n="accurateCalendarHeading">Calendar Days & Daily Totals</span>
+      <!-- Heading & Hint -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <h3 class="text-lg sm:text-2xl font-extrabold flex items-center gap-2">
+          <i data-lucide="calendar" class="w-5 h-5 sm:w-6 sm:h-6 text-takaGreen-600 dark:text-takaGreen-400"></i>
+          <span data-i18n="accurateCalendarHeading">Calendar Days &amp; Daily Totals</span>
         </h3>
-        <div class="text-xs sm:text-sm font-bold text-takaGreen-700 dark:text-takaGreen-300 bg-takaGreen-500/10 border border-takaGreen-500/25 px-4 py-2 rounded-xl">
-          <span data-i18n="tapAnyDateHint">Tap any date card below to input your daily Taka spend</span>
+        <div class="text-xs sm:text-sm font-bold text-takaGreen-700 dark:text-takaGreen-300 bg-takaGreen-500/10 border border-takaGreen-500/25 px-3.5 py-2 rounded-xl self-start sm:self-auto">
+          <span data-i18n="tapAnyDateHint">Tap any date card below to add income or expense</span>
         </div>
       </div>
 
-      <!-- Weekday Header Row (Sun - Sat) -->
+      <!-- Weekday Header Row (Desktop) -->
       <div id="weekdayHeaderGrid" class="hidden lg:grid grid-cols-7 gap-3 text-center font-extrabold text-xs uppercase tracking-wider text-takaGreen-800 dark:text-takaGreen-300 bg-creme-200/70 dark:bg-obsidian-800/90 py-3 rounded-2xl border border-takaGreen-700/15 dark:border-takaGreen-400/20">
-        <!-- Populated dynamically in EN or BN -->
+        <!-- Populated dynamically -->
       </div>
 
-      <!-- Accurate Calendar Days Grid (Each Card shows Date + Total Taka Beside the Date) -->
-      <div id="daysCalendarGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-7 gap-3.5">
-        <!-- Populated dynamically by JS -->
+      <!-- Accurate Calendar Days Grid -->
+      <div id="daysCalendarGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-7 gap-3 sm:gap-3.5">
+        <!-- Populated dynamically -->
       </div>
 
     </section>
 
 
     <!-- ==========================================
-         VIEW 4: DAY AMOUNT INPUT PAGE (Home -> Months -> Days -> Day Amount Input)
-         Allows entering Taka spent throughout the day and sums the total below
+         VIEW 4: DAY AMOUNT INPUT PAGE (Home -> Months -> Days -> Day Input)
+         Allows adding BOTH Income (+) and Expense (-) with full Daily & Monthly Summaries
          ========================================== -->
-    <section id="viewDayInput" class="hidden space-y-8">
-      
-      <!-- Top Day Banner with External Image -->
+    <section id="viewDayInput" class="hidden space-y-6 sm:space-y-8">
+
+      <!-- Top Day Banner (Fluid height for mobile safety) -->
       <div class="relative rounded-3xl overflow-hidden border border-takaGreen-700/20 dark:border-takaGreen-400/25 shadow-xl">
-        <img id="dayInputBannerImg" src="https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=1600&q=80" 
-             alt="Daily Taka Input Banner" 
-             class="w-full h-52 sm:h-60 object-cover" />
-        <div class="absolute inset-0 bg-gradient-to-r from-obsidian-900/90 via-obsidian-900/80 to-obsidian-900/45 flex flex-col justify-between p-6 sm:p-8">
-          
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <button onclick="app.goToDaysView()" 
-              class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-creme-50/15 hover:bg-creme-50/25 border border-white/20 text-white text-xs sm:text-sm font-bold backdrop-blur-md transition-all">
+        <img id="dayInputBannerImg" src="https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=1600&q=80"
+             alt="Daily Taka Input Banner"
+             class="absolute inset-0 w-full h-full object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-br from-obsidian-900/92 via-obsidian-900/82 to-obsidian-900/65"></div>
+
+        <div class="relative z-10 p-5 sm:p-8 space-y-5">
+
+          <div class="flex flex-wrap items-center justify-between gap-2.5">
+            <button type="button" onclick="app.goToDaysView()"
+              class="inline-flex items-center gap-1.5 sm:gap-2 px-3.5 py-2 rounded-xl bg-creme-50/15 hover:bg-creme-50/25 border border-white/20 text-white text-xs sm:text-sm font-bold backdrop-blur-md transition-all">
               <i data-lucide="arrow-left" class="w-4 h-4"></i>
               <span data-i18n="backToDaysBtn">Back to Month Days</span>
             </button>
 
-            <!-- Previous / Next Day Quick Stepper -->
             <div class="flex items-center gap-2">
-              <button onclick="app.stepDay(-1)" class="px-3 py-1.5 rounded-xl bg-obsidian-900/80 hover:bg-takaGreen-500/30 text-takaGreen-300 border border-takaGreen-400/30 text-xs font-bold flex items-center gap-1">
+              <button type="button" onclick="app.stepDay(-1)" class="px-3 py-1.5 rounded-xl bg-obsidian-900/80 hover:bg-takaGreen-500/30 text-takaGreen-300 border border-takaGreen-400/30 text-xs font-bold flex items-center gap-1">
                 <i data-lucide="chevron-left" class="w-4 h-4"></i>
                 <span data-i18n="prevDayBtn">Prev Day</span>
               </button>
-              <button onclick="app.stepDay(1)" class="px-3 py-1.5 rounded-xl bg-obsidian-900/80 hover:bg-takaGreen-500/30 text-takaGreen-300 border border-takaGreen-400/30 text-xs font-bold flex items-center gap-1">
+              <button type="button" onclick="app.stepDay(1)" class="px-3 py-1.5 rounded-xl bg-obsidian-900/80 hover:bg-takaGreen-500/30 text-takaGreen-300 border border-takaGreen-400/30 text-xs font-bold flex items-center gap-1">
                 <span data-i18n="nextDayBtn">Next Day</span>
                 <i data-lucide="chevron-right" class="w-4 h-4"></i>
               </button>
             </div>
           </div>
 
-          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <div>
-              <span id="dayInputWeekdayBadge" class="text-xs sm:text-sm font-bold uppercase tracking-widest text-takaGreen-300 block">
-                Tuesday
-              </span>
-              <h2 id="dayInputFullDateTitle" class="text-3xl sm:text-5xl font-extrabold text-white">
-                27 October 2026
-              </h2>
+          <div>
+            <span id="dayInputWeekdayBadge" class="text-xs sm:text-sm font-bold uppercase tracking-widest text-takaGreen-300 block">
+              Monday
+            </span>
+            <h2 id="dayInputFullDateTitle" class="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white mt-0.5">
+              28 December 2026
+            </h2>
+          </div>
+
+          <!-- Daily Top 3-Card Summary: Income | Expense | Net Profit/Loss -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="bg-emerald-500/20 border border-emerald-400/40 backdrop-blur-md rounded-2xl px-4 py-3">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-200 block" data-i18n="dayIncomeTopLabel">Today's Income</span>
+              <span id="dayInputTopIncome" class="text-xl sm:text-2xl font-extrabold text-emerald-300 tabular-nums">+৳ 0</span>
             </div>
 
-            <div class="bg-takaGreen-500/25 border-2 border-takaGreen-400/50 backdrop-blur-md rounded-2xl px-6 py-3 text-right">
-              <span class="text-xs font-bold uppercase tracking-wider text-takaGreen-200 block" data-i18n="dayTotalTopLabel">Total Spent Today</span>
-              <span id="dayInputTopTotal" class="text-2xl sm:text-4xl font-extrabold text-white">৳ 0</span>
+            <div class="bg-rose-500/20 border border-rose-400/40 backdrop-blur-md rounded-2xl px-4 py-3">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-rose-200 block" data-i18n="dayExpenseTopLabel">Today's Expense</span>
+              <span id="dayInputTopExpense" class="text-xl sm:text-2xl font-extrabold text-rose-300 tabular-nums">-৳ 0</span>
+            </div>
+
+            <div id="dayInputTopNetCard" class="bg-white/10 border border-white/25 backdrop-blur-md rounded-2xl px-4 py-3">
+              <span id="dayInputTopNetLabel" class="text-[11px] font-bold uppercase tracking-wider text-creme-200 block" data-i18n="dayNetTopLabel">Today's Net</span>
+              <span id="dayInputTopNet" class="text-xl sm:text-2xl font-extrabold text-white tabular-nums">৳ 0</span>
             </div>
           </div>
 
@@ -532,125 +615,150 @@
       </div>
 
       <!-- Main Day Input Grid -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        
-        <!-- Left Column: Input Form for Taka Spent -->
-        <div class="lg:col-span-5 glass-card-light rounded-3xl p-6 sm:p-8 border-2 border-takaGreen-600/25 dark:border-takaGreen-400/30 space-y-6">
-          
-          <div class="flex items-center gap-3.5">
-            <img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=200&q=80" 
-                 alt="Taka Input Icon" 
-                 class="w-14 h-14 rounded-2xl object-cover border border-takaGreen-600/30" />
-            <div>
-              <h3 class="text-xl sm:text-2xl font-extrabold" data-i18n="enterSpendHeading">
-                Add Today's Spend (in Taka)
-              </h3>
-              <p class="text-xs sm:text-sm text-takaGreen-800/80 dark:text-takaGreen-300/80" data-i18n="enterSpendSub">
-                Enter your whole day's spend at once, or add each expense as you go—we'll sum the total below!
-              </p>
-            </div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
+
+        <!-- Left Column: Input Form for Income & Expense -->
+        <div class="lg:col-span-5 glass-card-light rounded-3xl p-5 sm:p-7 border-2 border-takaGreen-600/25 dark:border-takaGreen-400/30 space-y-5">
+
+          <!-- Entry Type Switcher: Expense (-) vs Income (+) -->
+          <div class="grid grid-cols-2 gap-2 p-1.5 rounded-2xl bg-creme-200/90 dark:bg-obsidian-900/90 border border-takaGreen-700/15 dark:border-takaGreen-400/20">
+            <button id="typeBtnExpense" type="button" onclick="app.setEntryType('expense')"
+              class="py-2.5 px-3 rounded-xl font-extrabold text-xs sm:text-sm transition-all flex items-center justify-center gap-1.5 bg-rose-600 text-white shadow">
+              <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+              <span data-i18n="expenseModeTab">Expense (-)</span>
+            </button>
+            <button id="typeBtnIncome" type="button" onclick="app.setEntryType('income')"
+              class="py-2.5 px-3 rounded-xl font-extrabold text-xs sm:text-sm transition-all flex items-center justify-center gap-1.5 text-takaGreen-900 dark:text-takaGreen-200 hover:bg-creme-300/60 dark:hover:bg-obsidian-700">
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+              <span data-i18n="incomeModeTab">Income (+)</span>
+            </button>
           </div>
 
-          <form id="dayExpenseForm" onsubmit="app.handleAddExpense(event)" class="space-y-4">
-            
+          <div>
+            <h3 id="entryFormHeading" class="text-xl sm:text-2xl font-extrabold" data-i18n="enterExpenseHeading">
+              Add Today's Expense (৳)
+            </h3>
+            <p id="entryFormSub" class="text-xs sm:text-sm text-takaGreen-800/80 dark:text-takaGreen-300/80 mt-0.5" data-i18n="enterExpenseSub">
+              Record each expense as you go — your daily total and net balance update automatically.
+            </p>
+          </div>
+
+          <form id="dayTransactionForm" onsubmit="app.handleAddTransaction(event)" class="space-y-4">
+
             <!-- Taka Amount Input -->
             <div>
-              <label class="block text-sm font-bold mb-1.5 text-takaGreen-900 dark:text-takaGreen-200" data-i18n="takaAmountLabel">
-                Amount Spent (৳ Taka) *
+              <label for="expenseAmountInput" id="entryAmountLabel" class="block text-xs sm:text-sm font-bold mb-1.5 text-takaGreen-900 dark:text-takaGreen-200" data-i18n="takaExpenseAmountLabel">
+                Expense Amount (৳ Taka) *
               </label>
               <div class="relative">
-                <span class="absolute left-4 top-1/2 -translate-y-1/2 text-2xl font-extrabold text-takaGreen-700 dark:text-takaGreen-400">৳</span>
+                <span id="amountSymbolPrefix" class="absolute left-4 top-1/2 -translate-y-1/2 text-2xl font-extrabold text-rose-600 dark:text-rose-400">৳</span>
                 <input id="expenseAmountInput" type="number" step="any" min="0.01" required placeholder="500"
-                  class="w-full pl-12 pr-4 py-4 rounded-2xl bg-creme-50 dark:bg-obsidian-900 border-2 border-takaGreen-700/30 dark:border-takaGreen-400/35 text-2xl font-extrabold text-takaGreen-950 dark:text-white placeholder:text-takaGreen-700/35 dark:placeholder:text-takaGreen-400/35 focus:outline-none focus:ring-2 focus:ring-takaGreen-500" />
+                  class="w-full pl-12 pr-4 py-3.5 sm:py-4 rounded-2xl bg-creme-50 dark:bg-obsidian-900 border-2 border-takaGreen-700/30 dark:border-takaGreen-400/35 text-xl sm:text-2xl font-extrabold text-takaGreen-950 dark:text-white placeholder:text-takaGreen-700/35 dark:placeholder:text-takaGreen-400/35 focus:outline-none focus:ring-2 focus:ring-takaGreen-500 tabular-nums" />
               </div>
             </div>
 
-            <!-- Optional Note / Category Description -->
+            <!-- Optional Note -->
             <div>
-              <label class="block text-sm font-bold mb-1.5 text-takaGreen-900 dark:text-takaGreen-200" data-i18n="expenseNoteLabel">
+              <label for="expenseNoteInput" id="entryNoteLabel" class="block text-xs sm:text-sm font-bold mb-1.5 text-takaGreen-900 dark:text-takaGreen-200" data-i18n="expenseNoteLabel">
                 What did you spend on? (Optional)
               </label>
-              <input id="expenseNoteInput" type="text" placeholder="e.g., Whole day expenses / Groceries, Rickshaw, Lunch"
+              <input id="expenseNoteInput" type="text" placeholder="e.g., Groceries, Rickshaw, Lunch"
                 class="w-full px-4 py-3 rounded-xl bg-creme-50 dark:bg-obsidian-900 border border-takaGreen-700/25 dark:border-takaGreen-400/30 text-sm font-semibold text-takaGreen-950 dark:text-white placeholder:text-takaGreen-700/40 dark:placeholder:text-takaGreen-400/40 focus:outline-none focus:ring-2 focus:ring-takaGreen-500" />
             </div>
 
-            <!-- Quick Preset Chips -->
+            <!-- Quick Preset Chips (Switch dynamically between Expense & Income) -->
             <div>
               <span class="text-xs font-bold text-takaGreen-700 dark:text-takaGreen-400 block mb-2" data-i18n="quickTagsLabel">
                 Quick Labels:
               </span>
-              <div class="flex flex-wrap gap-1.5">
-                <button type="button" onclick="app.fillQuickNote('Whole Day Spend')" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-takaGreen-600/10 hover:bg-takaGreen-600/20 dark:bg-takaGreen-400/15 dark:hover:bg-takaGreen-400/25 text-takaGreen-800 dark:text-takaGreen-300 transition-colors" data-i18n="tagWholeDay">Whole Day Spend</button>
-                <button type="button" onclick="app.fillQuickNote('Food & Tea')" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-takaGreen-600/10 hover:bg-takaGreen-600/20 dark:bg-takaGreen-400/15 dark:hover:bg-takaGreen-400/25 text-takaGreen-800 dark:text-takaGreen-300 transition-colors" data-i18n="tagFood">Food & Tea</button>
-                <button type="button" onclick="app.fillQuickNote('Transport / Rickshaw')" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-takaGreen-600/10 hover:bg-takaGreen-600/20 dark:bg-takaGreen-400/15 dark:hover:bg-takaGreen-400/25 text-takaGreen-800 dark:text-takaGreen-300 transition-colors" data-i18n="tagTransport">Transport</button>
-                <button type="button" onclick="app.fillQuickNote('Groceries / Bazar')" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-takaGreen-600/10 hover:bg-takaGreen-600/20 dark:bg-takaGreen-400/15 dark:hover:bg-takaGreen-400/25 text-takaGreen-800 dark:text-takaGreen-300 transition-colors" data-i18n="tagBazar">Bazar / Groceries</button>
-                <button type="button" onclick="app.fillQuickNote('Bills & Mobile')" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-takaGreen-600/10 hover:bg-takaGreen-600/20 dark:bg-takaGreen-400/15 dark:hover:bg-takaGreen-400/25 text-takaGreen-800 dark:text-takaGreen-300 transition-colors" data-i18n="tagBills">Bills & Mobile</button>
+              <div id="quickTagsContainer" class="flex flex-wrap gap-1.5">
+                <!-- Populated dynamically based on entryType and lang -->
               </div>
             </div>
 
-            <button type="submit" 
-              class="w-full py-4 px-6 rounded-2xl font-extrabold text-base bg-gradient-to-r from-takaGreen-700 to-takaGreen-600 hover:from-takaGreen-800 hover:to-takaGreen-700 dark:from-takaGreen-400 dark:to-takaGreen-500 dark:hover:from-takaGreen-300 dark:hover:to-takaGreen-400 text-creme-50 dark:text-obsidian-900 shadow-lg shadow-takaGreen-700/25 transition-all flex items-center justify-center gap-2">
+            <button id="entrySubmitBtn" type="submit"
+              class="w-full py-3.5 sm:py-4 px-6 rounded-2xl font-extrabold text-sm sm:text-base bg-gradient-to-r from-rose-600 to-rose-500 hover:from-rose-700 hover:to-rose-600 text-white shadow-lg shadow-rose-600/25 transition-all flex items-center justify-center gap-2">
               <i data-lucide="plus-circle" class="w-5 h-5"></i>
-              <span data-i18n="addTakaBtn">Add to Today's Total</span>
+              <span id="entrySubmitBtnText" data-i18n="addExpenseBtn">Add Expense to Today</span>
             </button>
           </form>
 
         </div>
 
-        <!-- Right Column: Today's Recorded Entries + GRAND DAILY SUM BELOW -->
+        <!-- Right Column: Today's Recorded Entries + Daily Income/Expense/Net Summary Below -->
         <div class="lg:col-span-7 space-y-6">
-          
-          <div class="glass-card-light rounded-3xl p-6 sm:p-8 space-y-6">
-            <div class="flex items-center justify-between border-b border-takaGreen-700/15 dark:border-takaGreen-400/20 pb-4">
+
+          <div class="glass-card-light rounded-3xl p-5 sm:p-7 space-y-5">
+
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-takaGreen-700/15 dark:border-takaGreen-400/20 pb-4">
               <div>
-                <h3 class="text-xl sm:text-2xl font-extrabold" data-i18n="todaysEntriesHeading">
+                <h3 class="text-lg sm:text-2xl font-extrabold" data-i18n="todaysEntriesHeading">
                   Today's Taka Entries
                 </h3>
                 <p class="text-xs sm:text-sm text-takaGreen-800/75 dark:text-takaGreen-300/75" data-i18n="todaysEntriesSub">
-                  Every input you add for this date is listed here and summed automatically below.
+                  All income and expenses for this date are listed below.
                 </p>
               </div>
-              <span id="dayEntriesCountBadge" class="px-3.5 py-1 rounded-full text-xs font-extrabold bg-takaGreen-600/15 dark:bg-takaGreen-400/20 text-takaGreen-800 dark:text-takaGreen-300">
+              <span id="dayEntriesCountBadge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-takaGreen-600/15 dark:bg-takaGreen-400/20 text-takaGreen-800 dark:text-takaGreen-300">
                 0 Entries
               </span>
             </div>
 
             <!-- Entries List -->
             <div id="dayEntriesListContainer" class="space-y-3 max-h-96 overflow-y-auto pr-1">
-              <!-- Populated dynamically by JS -->
+              <!-- Populated dynamically -->
             </div>
 
-            <!-- PROMINENT DAILY SUM BELOW (As explicitly requested: "then it will sum the total amount of the day and show below") -->
-            <div class="rounded-2xl bg-gradient-to-r from-takaGreen-800 via-takaGreen-700 to-takaGreen-800 dark:from-takaGreen-500 dark:via-takaGreen-400 dark:to-emerald-400 p-6 text-creme-50 dark:text-obsidian-900 shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div class="flex items-center gap-3.5">
-                <div class="w-12 h-12 rounded-2xl bg-white/15 dark:bg-obsidian-900/15 flex items-center justify-center font-extrabold text-2xl">
-                  ∑
-                </div>
-                <div>
-                  <span class="text-xs sm:text-sm font-bold uppercase tracking-wider opacity-90 block" data-i18n="sumOfDayLabel">
-                    Total Amount Spent Whole Day
-                  </span>
-                  <span id="dayBottomDateSub" class="text-xs opacity-80 block">
-                    Summed automatically in Taka
-                  </span>
-                </div>
-              </div>
-              <div id="dayBottomGrandTotal" class="text-3xl sm:text-4xl font-extrabold tracking-tight">
-                ৳ 0
-              </div>
-            </div>
-
-            <!-- Monthly Running Context Bar -->
-            <div class="rounded-2xl bg-creme-200/80 dark:bg-obsidian-800/90 border border-takaGreen-700/20 dark:border-takaGreen-400/25 p-4 flex flex-wrap items-center justify-between gap-3">
-              <div class="flex items-center gap-2.5">
-                <i data-lucide="trending-up" class="w-5 h-5 text-takaGreen-700 dark:text-takaGreen-400"></i>
-                <span class="text-xs sm:text-sm font-bold" data-i18n="runningMonthTotalLabel">
-                  Running Total for Whole Month:
+            <!-- PROMINENT DAILY SUMMARY BELOW: Income + Expense + Net Profit/Loss -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+              <div class="rounded-2xl bg-emerald-600/12 dark:bg-emerald-500/15 border border-emerald-600/30 dark:border-emerald-400/30 p-4">
+                <span class="text-xs font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-300 block" data-i18n="sumOfDayIncomeLabel">
+                  Total Income
                 </span>
+                <div id="dayBottomIncomeTotal" class="text-xl sm:text-2xl font-extrabold text-emerald-700 dark:text-emerald-400 tabular-nums mt-1">
+                  +৳ 0
+                </div>
               </div>
-              <span id="dayViewRunningMonthTotal" class="text-lg sm:text-xl font-extrabold text-takaGreen-800 dark:text-takaGreen-300">
-                ৳ 0
-              </span>
+
+              <div class="rounded-2xl bg-rose-600/12 dark:bg-rose-500/15 border border-rose-600/30 dark:border-rose-400/30 p-4">
+                <span class="text-xs font-bold uppercase tracking-wider text-rose-800 dark:text-rose-300 block" data-i18n="sumOfDayExpenseLabel">
+                  Total Expense
+                </span>
+                <div id="dayBottomExpenseTotal" class="text-xl sm:text-2xl font-extrabold text-rose-700 dark:text-rose-400 tabular-nums mt-1">
+                  -৳ 0
+                </div>
+              </div>
+
+              <div id="dayBottomNetBox" class="rounded-2xl bg-gradient-to-br from-takaGreen-800 to-takaGreen-700 dark:from-takaGreen-500 dark:to-emerald-400 p-4 text-creme-50 dark:text-obsidian-900 shadow-lg">
+                <span id="dayBottomNetLabel" class="text-xs font-bold uppercase tracking-wider opacity-90 block" data-i18n="sumOfDayNetLabel">
+                  Net Balance
+                </span>
+                <div id="dayBottomNetTotal" class="text-xl sm:text-2xl font-extrabold tabular-nums mt-1">
+                  ৳ 0
+                </div>
+              </div>
+            </div>
+
+            <!-- Running Whole Month Context Bar -->
+            <div class="rounded-2xl bg-creme-200/80 dark:bg-obsidian-800/90 border border-takaGreen-700/20 dark:border-takaGreen-400/25 p-4 space-y-2.5">
+              <div class="flex items-center gap-2 text-xs sm:text-sm font-extrabold text-takaGreen-900 dark:text-takaGreen-200">
+                <i data-lucide="trending-up" class="w-4 h-4 text-takaGreen-700 dark:text-takaGreen-400"></i>
+                <span id="dayViewMonthContextTitle">Running Monthly Summary</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs sm:text-sm font-bold">
+                <div class="flex items-center justify-between sm:block bg-creme-50/70 dark:bg-obsidian-900/70 rounded-xl px-3 py-2">
+                  <span class="opacity-75" data-i18n="shortIncomeLabel">Income:</span>
+                  <span id="dayViewRunningMonthIncome" class="text-emerald-700 dark:text-emerald-400 font-extrabold tabular-nums sm:block">+৳ 0</span>
+                </div>
+                <div class="flex items-center justify-between sm:block bg-creme-50/70 dark:bg-obsidian-900/70 rounded-xl px-3 py-2">
+                  <span class="opacity-75" data-i18n="shortExpenseLabel">Expense:</span>
+                  <span id="dayViewRunningMonthExpense" class="text-rose-700 dark:text-rose-400 font-extrabold tabular-nums sm:block">-৳ 0</span>
+                </div>
+                <div class="flex items-center justify-between sm:block bg-creme-50/70 dark:bg-obsidian-900/70 rounded-xl px-3 py-2">
+                  <span id="dayViewRunningMonthNetLabel" class="opacity-75" data-i18n="shortNetLabel">Net:</span>
+                  <span id="dayViewRunningMonthNet" class="font-extrabold tabular-nums sm:block">৳ 0</span>
+                </div>
+              </div>
             </div>
 
           </div>
@@ -663,44 +771,82 @@
 
   </main>
 
-  <!-- FOOTER -->
-  <footer class="relative z-10 border-t border-takaGreen-700/15 dark:border-takaGreen-400/20 bg-creme-50/75 dark:bg-obsidian-900/80 backdrop-blur-md mt-16">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm font-semibold text-takaGreen-800/80 dark:text-takaGreen-300/80">
-      <div class="flex items-center gap-2">
-        <span class="w-6 h-6 rounded-lg bg-takaGreen-700 dark:bg-takaGreen-400 text-creme-50 dark:text-obsidian-900 flex items-center justify-center font-extrabold text-xs">৳</span>
-        <span data-i18n="footerBrand">Track My Taka</span>
+  <!-- CLEAN COMPACT FOOTER (Copyright + Created by S. M. Arnob + Email Button, No Photo/Big Box) -->
+  <footer class="relative z-10 border-t border-takaGreen-700/15 dark:border-takaGreen-400/20 bg-creme-50/85 dark:bg-obsidian-900/90 backdrop-blur-md mt-12 sm:mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+
+      <!-- Left: Brand + Copyright -->
+      <div class="space-y-1">
+        <div class="flex items-center justify-center sm:justify-start gap-2 font-extrabold text-sm text-takaGreen-900 dark:text-takaGreen-200">
+          <span class="w-6 h-6 rounded-lg bg-takaGreen-700 dark:bg-takaGreen-400 text-creme-50 dark:text-obsidian-900 flex items-center justify-center font-extrabold text-xs">৳</span>
+          <span data-i18n="footerBrand">Track My Taka</span>
+        </div>
+        <p class="text-xs font-semibold text-takaGreen-800/75 dark:text-takaGreen-300/75" data-i18n="footerCopyright">
+          © 2026 Track My Taka. All rights reserved.
+        </p>
       </div>
-      <div class="flex items-center gap-4">
-        <span data-i18n="footerThemeInfo">Your everyday money tracker</span>
+
+      <!-- Right: Created by S. M. Arnob + Email Button -->
+      <div class="flex flex-wrap items-center justify-center sm:justify-end gap-2.5 text-xs sm:text-sm font-semibold text-takaGreen-900 dark:text-takaGreen-200">
+        <span>
+          <span data-i18n="createdByLabel">Created by</span>
+          <strong class="font-extrabold text-takaGreen-950 dark:text-white">S. M. Arnob</strong>
+        </span>
+        <a href="mailto:smarnob13@gmail.com"
+           class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-bold text-xs bg-takaGreen-700 hover:bg-takaGreen-800 dark:bg-takaGreen-400 dark:hover:bg-takaGreen-300 text-creme-50 dark:text-obsidian-900 shadow-sm transition-all">
+          <i data-lucide="mail" class="w-3.5 h-3.5"></i>
+          <span>smarnob13@gmail.com</span>
+        </a>
       </div>
+
     </div>
   </footer>
 
 
   <!-- ==========================================
-       APPLICATION & CLOUD BACKEND LOGIC (Firebase Firestore + Multi-Device Sync)
-       ========================================== -->
-  <!-- ==========================================
-       FIXED CLOUD BACKEND LOGIC (Direct Firestore Sync — No Auth Blocker)
+       APPLICATION & CLOUD BACKEND LOGIC
        ========================================== -->
   <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    let firestoreApi = null;
 
-    // ============================================================================
-    // IMPORTANT: PASTE YOUR FIREBASE CONFIG KEYS BELOW!
-    // ============================================================================
+    // Firebase Config
     const CUSTOM_FIREBASE_CONFIG = {
       apiKey: "AIzaSyBDooWVu9hbM4ZBW0Q-MqSgcyf6CDZMKDk",
-  authDomain: "track-my-taka.firebaseapp.com",
-  projectId: "track-my-taka",
-  storageBucket: "track-my-taka.firebasestorage.app",
-  messagingSenderId: "159025348514",
-  appId: "1:159025348514:web:ba4ee46c2f013e8066bcfb",
-  measurementId: "G-4Q00TMW6L0"
+      authDomain: "track-my-taka.firebaseapp.com",
+      projectId: "track-my-taka",
+      storageBucket: "track-my-taka.firebasestorage.app",
+      messagingSenderId: "159025348514",
+      appId: "1:159025348514:web:ba4ee46c2f013e8066bcfb",
+      measurementId: "G-4Q00TMW6L0"
     };
 
-    // Curated External Unsplash Images for all 12 Calendar Months
+    // Safe Storage Wrapper (prevents errors in restricted sandboxes)
+    const memoryStorage = {};
+    const safeStorage = {
+      get(key) {
+        try {
+          return window.localStorage.getItem(key);
+        } catch {
+          return memoryStorage[key] ?? null;
+        }
+      },
+      set(key, value) {
+        try {
+          window.localStorage.setItem(key, value);
+        } catch {
+          memoryStorage[key] = String(value);
+        }
+      },
+      remove(key) {
+        try {
+          window.localStorage.removeItem(key);
+        } catch {
+          delete memoryStorage[key];
+        }
+      }
+    };
+
+    // Curated External Images for all 12 Calendar Months
     const MONTH_IMAGES = [
       "https://images.unsplash.com/photo-1457269449834-928af64c684d?auto=format&fit=crop&w=700&q=80", // Jan
       "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=700&q=80", // Feb
@@ -721,64 +867,94 @@
         appName: "Track My Taka",
         taglineMini: "Personal Daily & Monthly Taka Ledger",
         logoutBtn: "Logout",
-        cloudSynced: "Cloud Connected ✓",
         heroTitleMain: "Track My Taka",
         heroTitleSub: "Every Taka Tells a Story. Make Yours Count.",
-        heroBody1: "From morning rickshaw fares and steaming cups of Tong-er cha to monthly grocery runs and late-night cravings - small daily Taka expenses quietly shape our financial future. Track My Taka turns cluttered mental math into a serene, visual daily habit.",
-        heroBody2: "Log each spend in seconds as your day unfolds. Watch your daily Taka sum automatically below, browse your interactive monthly calendar with totals beside every single date, and celebrate crystal-clear monthly clarity.",
+        heroBody1: "From morning rickshaw fares and steaming cups of Tong-er cha to monthly grocery runs, freelance payouts, and allowances — every daily Taka earned and spent quietly shapes your financial future. Track My Taka turns cluttered mental math into a serene, visual daily habit.",
+        heroBody2: "Log both your daily income and expenses in seconds. Watch your daily totals and net profit or loss calculate automatically below, browse your interactive monthly calendar, and enjoy crystal-clear monthly and yearly financial clarity.",
         galleryCap1: "Daily Clarity",
         galleryCap2: "Smart Calendar",
         galleryCap3: "Instant Tracking",
+        getStartedBtn: "Get Started",
+        authChoiceHeading: "Access Your Taka Ledger",
+        authChoiceSub: "Choose an option below to log in to your existing ledger or create a new account.",
         loginTab: "Log In",
         signupTab: "Create Account",
         welcomeBackTitle: "Log In to Your Taka Ledger",
-        welcomeBackSub: "Access your saved months and daily Taka records from any device.",
+        welcomeBackSub: "Enter your registered email and password to access your saved records.",
         createAccTitle: "Create Your Free Account",
-        createAccSub: "Save your daily & monthly Taka records in the cloud and log in from any device.",
+        createAccSub: "Register a unique email and password to track your income and expenses.",
         emailLabel: "Email Address",
         passwordLabel: "Password",
         loginContinueBtn: "Log In & Go to Months",
         signupContinueBtn: "Create Account & Go to Months",
-        creatorBadge: "Creator & Architect",
+        errInvalidEmail: "Please enter a valid email address.",
+        errShortPassword: "Password must be at least 4 characters long.",
+        errEmailExists: "An account with this email already exists. You cannot create a second account with the same email — please Log In instead.",
+        errNoAccount: "No account found with this email. Please create an account first.",
+        errWrongPassword: "Incorrect password. Please check your password and try again.",
         stepMonthsPill: "Step 1 of 3 • Select a Month",
         monthsPageHeading: "Monthly Taka Overview",
-        monthsPageSub: "Every month shows your grand monthly Taka spent right beside the month name. Click any month to open its daily calendar.",
-        annualTotalLabel: "Total Year Spend",
+        monthsPageSub: "Track your total income, expenses, and net profit or loss for every month. Tap any month to open its daily calendar.",
+        annualIncomeLabel: "Total Year Income",
+        annualExpenseLabel: "Total Year Expense",
+        annualNetLabel: "Year Net Balance",
+        netProfitLabel: "Net Profit",
+        netLossLabel: "Net Loss",
+        netBalancedLabel: "Balanced",
         stepDaysPill: "Step 2 of 3 • Select a Day",
         backToMonthsBtn: "Back to All Months",
-        daysPageSub: "Each day displays the total Taka spent right beside the date. Click any date to add or view daily expenses.",
-        wholeMonthSpentLabel: "Total Spent Whole Month",
+        daysPageSub: "Each day shows your income, expense, and net total. Tap any date to record or review transactions.",
+        wholeMonthIncomeLabel: "Whole Month Income",
+        wholeMonthExpenseLabel: "Whole Month Expense",
+        wholeMonthNetLabel: "Month Net Balance",
         accurateCalendarHeading: "Calendar Days & Daily Totals",
-        tapAnyDateHint: "Tap any date card below to input your daily Taka spend",
+        tapAnyDateHint: "Tap any date card below to add income or expense",
         backToDaysBtn: "Back to Month Days",
         prevDayBtn: "Prev Day",
         nextDayBtn: "Next Day",
-        dayTotalTopLabel: "Total Spent Today",
-        enterSpendHeading: "Add Today's Spend (in Taka)",
-        enterSpendSub: "Enter your whole day's spend at once, or add each expense as you go—we'll sum the total below!",
-        takaAmountLabel: "Amount Spent (৳ Taka) *",
+        dayIncomeTopLabel: "Today's Income",
+        dayExpenseTopLabel: "Today's Expense",
+        dayNetTopLabel: "Today's Net",
+        expenseModeTab: "Expense (-)",
+        incomeModeTab: "Income (+)",
+        enterExpenseHeading: "Add Today's Expense (৳)",
+        enterExpenseSub: "Record each expense as you go — your daily total and net balance update automatically.",
+        enterIncomeHeading: "Add Today's Income (৳)",
+        enterIncomeSub: "Record salary, tuition, freelance, or any Taka earned today — added to your daily & monthly totals.",
+        takaExpenseAmountLabel: "Expense Amount (৳ Taka) *",
+        takaIncomeAmountLabel: "Income Amount (৳ Taka) *",
         expenseNoteLabel: "What did you spend on? (Optional)",
+        incomeNoteLabel: "Where did this income come from? (Optional)",
+        expensePlaceholder: "e.g., Groceries, Rickshaw, Lunch",
+        incomePlaceholder: "e.g., Tuition, Freelance, Allowance, Salary",
         quickTagsLabel: "Quick Labels:",
-        tagWholeDay: "Whole Day Spend",
-        tagFood: "Food & Tea",
-        tagTransport: "Transport",
-        tagBazar: "Bazar / Groceries",
-        tagBills: "Bills & Mobile",
-        addTakaBtn: "Add to Today's Total",
+        expenseTags: ["Whole Day Spend", "Food & Tea", "Transport / Rickshaw", "Bazar / Groceries", "Bills & Mobile"],
+        incomeTags: ["Salary / Allowance", "Tuition / Freelance", "Business / Sales", "Gift / Bonus", "Other Income"],
+        addExpenseBtn: "Add Expense to Today",
+        addIncomeBtn: "Add Income to Today",
         todaysEntriesHeading: "Today's Taka Entries",
-        todaysEntriesSub: "Every input you add for this date is listed here and summed automatically below.",
-        sumOfDayLabel: "Total Amount Spent Whole Day",
-        runningMonthTotalLabel: "Running Total for Whole Month:",
+        todaysEntriesSub: "All income and expenses for this date are listed below.",
+        sumOfDayIncomeLabel: "Total Income",
+        sumOfDayExpenseLabel: "Total Expense",
+        sumOfDayNetLabel: "Net Balance",
+        shortIncomeLabel: "Income",
+        shortExpenseLabel: "Expense",
+        shortNetLabel: "Net",
+        runningMonthTitle: "Running Summary",
         footerBrand: "Track My Taka",
-        footerThemeInfo: "Your everyday money tracker",
+        footerCopyright: "© 2026 Track My Taka. All rights reserved.",
+        createdByLabel: "Created by",
         homeCrumb: "Home",
         monthsCrumb: "Months",
         daysOfMonthLabel: "days",
         activeDaysLabel: "active days",
-        noSpendYet: "No spend logged yet",
-        clickToOpenDays: "Open Calendar Days",
-        emptyDayEntries: "No Taka spent recorded for this day yet. Enter an amount on the left to begin!",
-        wholeDayDefaultNote: "Daily Spend",
+        noActivityYet: "No entries yet",
+        clickToOpenDays: "Open Calendar",
+        emptyDayEntries: "No income or expense recorded for this day yet. Use the form on the left to add your first entry!",
+        defaultExpenseNote: "Daily Expense",
+        defaultIncomeNote: "Daily Income",
+        incomeBadge: "Income",
+        expenseBadge: "Expense",
         entriesWord: "Entries",
         deleteEntryTitle: "Delete entry",
         monthsNames: [
@@ -792,65 +968,94 @@
         appName: "ট্র্যাক মাই টাকা",
         taglineMini: "দৈনিক ও মাসিক টাকার ব্যক্তিগত হিসাব",
         logoutBtn: "লগ আউট",
-        cloudSynced: "ক্লাউড সংযুক্ত ✓",
-      
         heroTitleMain: "Track My Taka",
-        heroTitleSub: "প্রতিটি টাকার একটি গল্প আছে - আপনার হিসাব রাখুন সহজেই।",
-        heroBody1: "সকালের রিকশা ভাড়া ও টঙের চা থেকে শুরু করে মাসের বাজার কিংবা হঠাৎ কেনাকাটা - প্রতিদিনের ছোট ছোট খরচের যোগফলেই তৈরি হয় আমাদের পুরো মাসের অর্থনৈতিক চিত্র। Track My Taka আপনার প্রতিদিনের খরচের হিসাবকে করে তোলে সহজ, নান্দনিক ও ঝামেলামুক্ত।",
-        heroBody2: "সারাদিনে কত টাকা খরচ করলেন তা মুহূর্তেই ইনপুট দিন। নিচে সাথে সাথেই দেখুন ওই দিনের মোট খরচের যোগফল, ক্যালেন্ডারের প্রতিটি তারিখের পাশে দেখুন প্রতিদিনের মোট টাকা এবং পুরো মাস শেষে দেখুন মাসের সর্বমোট খরচ।",
+        heroTitleSub: "প্রতিটি টাকার একটি গল্প আছে — আপনার আয় ও খরচের হিসাব রাখুন সহজেই।",
+        heroBody1: "সকালের রিকশা ভাড়া ও টঙের চা থেকে শুরু করে মাসের বাজার, টিউশনি বা ফ্রিল্যান্সিং আয় — প্রতিদিনের আয় ও খরচের যোগফলেই তৈরি হয় আমাদের পুরো মাসের অর্থনৈতিক চিত্র। Track My Taka আপনার প্রতিদিনের টাকার হিসাবকে করে তোলে সহজ, নান্দনিক ও ঝামেলামুক্ত।",
+        heroBody2: "সারাদিনে কত টাকা আয় করলেন এবং কত টাকা খরচ করলেন তা মুহূর্তেই ইনপুট দিন। নিচে সাথে সাথেই দেখুন দিনের মোট আয়, মোট খরচ এবং নিট লাভ বা লোকসান — একই সাথে মাস ও বছরের সম্পূর্ণ হিসাব।",
         galleryCap1: "দৈনিক স্বচ্ছ হিসাব",
         galleryCap2: "সঠিক ক্যালেন্ডার",
         galleryCap3: "তাৎক্ষণিক ট্র্যাকিং",
+        getStartedBtn: "শুরু করুন",
+        authChoiceHeading: "আপনার অ্যাকাউন্টে প্রবেশ করুন",
+        authChoiceSub: "লগ ইন করতে অথবা নতুন অ্যাকাউন্ট খুলতে নিচের যেকোনো একটি বাটনে ক্লিক করুন।",
         loginTab: "লগ ইন",
         signupTab: "নতুন অ্যাকাউন্ট",
         welcomeBackTitle: "আপনার অ্যাকাউন্টে লগ ইন করুন",
-        welcomeBackSub: "যেকোনো ডিভাইস থেকে আপনার সংরক্ষিত মাস ও প্রতিদিনের টাকার হিসাব দেখুন।",
+        welcomeBackSub: "আপনার রেজিস্টার্ড ইমেইল ও পাসওয়ার্ড দিয়ে প্রবেশ করুন।",
         createAccTitle: "নতুন অ্যাকাউন্ট তৈরি করুন",
-        createAccSub: "ইমেইল ও পাসওয়ার্ড দিয়ে অ্যাকাউন্ট খুলুন যাতে যেকোনো ডিভাইস থেকে লগইন করা যায়।",
+        createAccSub: "একটি নতুন ইমেইল ও পাসওয়ার্ড দিয়ে আপনার ব্যক্তিগত অ্যাকাউন্ট খুলুন।",
         emailLabel: "ইমেইল অ্যাড্রেস",
         passwordLabel: "পাসওয়ার্ড",
         loginContinueBtn: "লগ ইন করুন ও মাসের পাতায় যান",
         signupContinueBtn: "অ্যাকাউন্ট খুলুন ও মাসের পাতায় যান",
-        creatorBadge: "নির্মাতা ও পরিকল্পনাকারী",
+        errInvalidEmail: "অনুগ্রহ করে একটি সঠিক ইমেইল অ্যাড্রেস দিন।",
+        errShortPassword: "পাসওয়ার্ড কমপক্ষে ৪ অক্ষরের হতে হবে।",
+        errEmailExists: "এই ইমেইল দিয়ে ইতিমধ্যে একটি অ্যাকাউন্ট খোলা আছে। একই ইমেইল দিয়ে দ্বিতীয় অ্যাকাউন্ট খোলা যাবে না — অনুগ্রহ করে লগ ইন করুন।",
+        errNoAccount: "এই ইমেইলে কোনো অ্যাকাউন্ট পাওয়া যায়নি। প্রথমে নতুন অ্যাকাউন্ট তৈরি করুন।",
+        errWrongPassword: "পাসওয়ার্ড সঠিক নয়। অনুগ্রহ করে সঠিক পাসওয়ার্ড দিয়ে আবার চেষ্টা করুন।",
         stepMonthsPill: "ধাপ ১ / ৩ • মাস নির্বাচন করুন",
         monthsPageHeading: "মাসিক টাকার সারসংক্ষেপ",
-        monthsPageSub: "প্রতিটি মাসের নামের পাশেই ওই মাসের মোট খরচ (টাকায়) দেখানো হচ্ছে। যেকোনো মাসে ক্লিক করে প্রতিদিনের ক্যালেন্ডারে যান।",
-        annualTotalLabel: "সারা বছরের মোট খরচ",
+        monthsPageSub: "প্রতিটি মাসের মোট আয়, মোট খরচ এবং নিট লাভ/লোকসান একনজরে দেখুন। যেকোনো মাসে ক্লিক করে প্রতিদিনের ক্যালেন্ডারে যান।",
+        annualIncomeLabel: "সারা বছরের মোট আয়",
+        annualExpenseLabel: "সারা বছরের মোট খরচ",
+        annualNetLabel: "বছরের নিট ব্যালেন্স",
+        netProfitLabel: "নিট লাভ",
+        netLossLabel: "নিট লোকসান",
+        netBalancedLabel: "সমান (ব্যালেন্সড)",
         stepDaysPill: "ধাপ ২ / ৩ • দিন নির্বাচন করুন",
         backToMonthsBtn: "সব মাসের পাতায় ফিরুন",
-        daysPageSub: "প্রতিটি তারিখের পাশেই ওই দিনের মোট খরচ দেখানো হচ্ছে। যেকোনো তারিখে ক্লিক করে প্রতিদিনের টাকার হিসাব যোগ করুন।",
-        wholeMonthSpentLabel: "পুরো মাসের সর্বমোট খরচ",
-        accurateCalendarHeading: "ক্যালেন্ডারের তারিখ ও প্রতিদিনের মোট টাকা",
-        tapAnyDateHint: "দিনের খরচ ইনপুট দিতে যেকোনো তারিখের কার্ডে ক্লিক করুন",
+        daysPageSub: "প্রতিটি তারিখের সাথে ওই দিনের আয়, খরচ ও নিট হিসাব দেখানো হচ্ছে। যেকোনো তারিখে ক্লিক করে হিসাব যোগ করুন।",
+        wholeMonthIncomeLabel: "পুরো মাসের মোট আয়",
+        wholeMonthExpenseLabel: "পুরো মাসের মোট খরচ",
+        wholeMonthNetLabel: "মাসের নিট ব্যালেন্স",
+        accurateCalendarHeading: "ক্যালেন্ডারের তারিখ ও প্রতিদিনের হিসাব",
+        tapAnyDateHint: "আয় বা খরচ যোগ করতে যেকোনো তারিখের কার্ডে ক্লিক করুন",
         backToDaysBtn: "মাসের সব তারিখে ফিরুন",
         prevDayBtn: "আগের দিন",
         nextDayBtn: "পরের দিন",
-        dayTotalTopLabel: "আজকের মোট খরচ",
-        enterSpendHeading: "আজকের খরচ যোগ করুন (টাকায়)",
-        enterSpendSub: "সারাদিনে মোট কত খরচ হয়েছে তা একবারে লিখুন অথবা সারাদিনে বারবার যোগ করুন—নিচে স্বয়ংক্রিয়ভাবে মোট যোগফল দেখা যাবে!",
-        takaAmountLabel: "খরচের পরিমাণ (৳ টাকা) *",
+        dayIncomeTopLabel: "আজকের মোট আয়",
+        dayExpenseTopLabel: "আজকের মোট খরচ",
+        dayNetTopLabel: "আজকের নিট হিসাব",
+        expenseModeTab: "খরচ (-)",
+        incomeModeTab: "আয় (+)",
+        enterExpenseHeading: "আজকের খরচ যোগ করুন (৳)",
+        enterExpenseSub: "সারাদিনের যেকোনো খরচ যোগ করুন — নিচে মোট খরচ ও নিট হিসাব স্বয়ংক্রিয়ভাবে আপডেট হবে।",
+        enterIncomeHeading: "আজকের আয় যোগ করুন (৳)",
+        enterIncomeSub: "বেতন, টিউশনি, ফ্রিল্যান্সিং বা যেকোনো আয় যোগ করুন — নিচে মোট আয় ও নিট হিসাব দেখা যাবে।",
+        takaExpenseAmountLabel: "খরচের পরিমাণ (৳ টাকা) *",
+        takaIncomeAmountLabel: "আয়ের পরিমাণ (৳ টাকা) *",
         expenseNoteLabel: "কী বাবদ খরচ হয়েছে? (ঐচ্ছিক)",
+        incomeNoteLabel: "এই আয় কোথা থেকে এসেছে? (ঐচ্ছিক)",
+        expensePlaceholder: "যেমন: বাজার, রিকশা ভাড়া, দুপুরের খাবার",
+        incomePlaceholder: "যেমন: টিউশনি, ফ্রিল্যান্সিং, বেতন, উপহার",
         quickTagsLabel: "দ্রুত লেবেল:",
-        tagWholeDay: "সারাদিনের মোট খরচ",
-        tagFood: "খাবার ও চা-নাস্তা",
-        tagTransport: "যাতায়াত / রিকশা",
-        tagBazar: "বাজার ও মুদি",
-        tagBills: "বিল ও মোবাইল রিচার্জ",
-        addTakaBtn: "আজকের হিসাবে যোগ করুন",
-        todaysEntriesHeading: "এই দিনের খরচের তালিকা",
-        todaysEntriesSub: "এই তারিখে যতবার টাকা ইনপুট দেবেন তা এখানে জমা হবে এবং নিচে মোট যোগফল দেখাবে।",
-        sumOfDayLabel: "সারাদিনের সর্বমোট খরচ (মোট টাকা)",
-        runningMonthTotalLabel: "এই মাসের চলমান মোট খরচ:",
+        expenseTags: ["সারাদিনের খরচ", "খাবার ও চা-নাস্তা", "যাতায়াত / রিকশা", "বাজার ও মুদি", "বিল ও মোবাইল রিচার্জ"],
+        incomeTags: ["বেতন / হাতখরচ", "টিউশনি / ফ্রিল্যান্সিং", "ব্যবসা / বিক্রি", "বোনাস / উপহার", "অন্যান্য আয়"],
+        addExpenseBtn: "আজকের খরচে যোগ করুন",
+        addIncomeBtn: "আজকের আয়ে যোগ করুন",
+        todaysEntriesHeading: "এই দিনের আয় ও খরচের তালিকা",
+        todaysEntriesSub: "এই তারিখের প্রতিটি আয় এবং খরচ নিচে দেখানো হচ্ছে।",
+        sumOfDayIncomeLabel: "মোট আয়",
+        sumOfDayExpenseLabel: "মোট খরচ",
+        sumOfDayNetLabel: "নিট ব্যালেন্স",
+        shortIncomeLabel: "আয়",
+        shortExpenseLabel: "খরচ",
+        shortNetLabel: "নিট",
+        runningMonthTitle: "চলমান মাসের সারসংক্ষেপ",
         footerBrand: "ট্র্যাক মাই টাকা",
-        footerThemeInfo: "আপনার প্রতিদিনের টাকার হিসাবরক্ষক",
+        footerCopyright: "© ২০২৬ ট্র্যাক মাই টাকা। সর্বস্বত্ব সংরক্ষিত।",
+        createdByLabel: "নির্মাতা:",
         homeCrumb: "হোম পেজ",
         monthsCrumb: "মাসসমূহ",
         daysOfMonthLabel: "দিন",
-        activeDaysLabel: "দিনে খরচ হয়েছে",
-        noSpendYet: "এখনো কোনো খরচ যোগ হয়নি",
+        activeDaysLabel: "দিনে এন্ট্রি আছে",
+        noActivityYet: "এখনো কোনো এন্ট্রি নেই",
         clickToOpenDays: "দিনগুলো দেখুন",
-        emptyDayEntries: "এই দিনে এখনো কোনো টাকার হিসাব যোগ করা হয়নি। বাম পাশের বক্সে টাকার পরিমাণ লিখে যোগ করুন!",
-        wholeDayDefaultNote: "সারাদিনের খরচ",
+        emptyDayEntries: "এই দিনে এখনো কোনো আয় বা খরচ যোগ করা হয়নি। বাম পাশের ফর্ম থেকে প্রথম এন্ট্রি যোগ করুন!",
+        defaultExpenseNote: "দৈনিক খরচ",
+        defaultIncomeNote: "দৈনিক আয়",
+        incomeBadge: "আয়",
+        expenseBadge: "খরচ",
         entriesWord: "টি এন্ট্রি",
         deleteEntryTitle: "মুছে ফেলুন",
         monthsNames: [
@@ -863,22 +1068,24 @@
     };
 
     const state = {
-      lang: localStorage.getItem('tmt_lang') || 'en',
-      theme: localStorage.getItem('tmt_theme') || 'light',
-      authMode: 'login',
+      lang: safeStorage.get('tmt_lang') || 'en',
+      theme: safeStorage.get('tmt_theme') || 'light',
+      authMode: null, // null until user clicks Log In or Create Account
+      entryType: 'expense', // 'expense' or 'income'
       currentView: 'home',
       currentUser: null,
       selectedYear: new Date().getFullYear(),
       selectedMonth: new Date().getMonth(),
       selectedDay: new Date().getDate(),
-      expenses: {},
+      expenses: {}, // { 'YYYY-MM-DD': [ { id, type: 'income'|'expense', amount, note, timestamp } ] }
       firebaseReady: false,
       firestoreDb: null,
       unsubscribeSnapshot: null
     };
 
+    // Formatting Helpers
     function formatNumber(num) {
-      const formatted = Number(num || 0).toLocaleString('en-IN', { maximumFractionDigits: 2 });
+      const formatted = Number(Math.abs(num) || 0).toLocaleString('en-IN', { maximumFractionDigits: 2 });
       if (state.lang !== 'bn') return formatted;
       const bnDigits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
       return formatted.replace(/\d/g, d => bnDigits[d]);
@@ -895,6 +1102,21 @@
       return `৳ ${formatNumber(amount)}`;
     }
 
+    function formatSignedTaka(amount, forceSign = false) {
+      const val = Number(amount || 0);
+      if (val > 0) return `+৳ ${formatNumber(val)}`;
+      if (val < 0) return `-৳ ${formatNumber(Math.abs(val))}`;
+      return forceSign ? `৳ ${formatNumber(0)}` : `৳ ${formatNumber(0)}`;
+    }
+
+    function getNetLabel(net) {
+      const dict = I18N[state.lang];
+      if (net > 0) return dict.netProfitLabel;
+      if (net < 0) return dict.netLossLabel;
+      return dict.netBalancedLabel;
+    }
+
+    // Calendar & Calculation Helpers (Backward-compatible: entries without .type default to 'expense')
     function getDaysInMonth(year, monthIndex) {
       return new Date(year, monthIndex + 1, 0).getDate();
     }
@@ -909,36 +1131,69 @@
       return `${year}-${m}-${d}`;
     }
 
-    function getDayTotal(year, monthIndex, day) {
+    function getEntryType(entry) {
+      return entry && entry.type === 'income' ? 'income' : 'expense';
+    }
+
+    function getDaySummary(year, monthIndex, day) {
       const key = makeDateKey(year, monthIndex, day);
       const list = state.expenses[key] || [];
-      return list.reduce((sum, item) => sum + (Number(item.amount) || 0), 0);
-    }
-
-    function getMonthTotal(year, monthIndex) {
-      const totalDays = getDaysInMonth(year, monthIndex);
-      let sum = 0;
-      for (let d = 1; d <= totalDays; d++) {
-        sum += getDayTotal(year, monthIndex, d);
+      let income = 0;
+      let expense = 0;
+      for (const item of list) {
+        const amt = Number(item.amount) || 0;
+        if (getEntryType(item) === 'income') {
+          income += amt;
+        } else {
+          expense += amt;
+        }
       }
-      return sum;
+      income = Math.round(income * 100) / 100;
+      expense = Math.round(expense * 100) / 100;
+      return {
+        income,
+        expense,
+        net: Math.round((income - expense) * 100) / 100,
+        count: list.length
+      };
     }
 
-    function getMonthActiveDaysCount(year, monthIndex) {
+    function getMonthSummary(year, monthIndex) {
       const totalDays = getDaysInMonth(year, monthIndex);
-      let count = 0;
+      let income = 0;
+      let expense = 0;
+      let activeDays = 0;
       for (let d = 1; d <= totalDays; d++) {
-        if (getDayTotal(year, monthIndex, d) > 0) count++;
+        const ds = getDaySummary(year, monthIndex, d);
+        income += ds.income;
+        expense += ds.expense;
+        if (ds.count > 0) activeDays++;
       }
-      return count;
+      income = Math.round(income * 100) / 100;
+      expense = Math.round(expense * 100) / 100;
+      return {
+        income,
+        expense,
+        net: Math.round((income - expense) * 100) / 100,
+        activeDays
+      };
     }
 
-    function getYearTotal(year) {
-      let sum = 0;
+    function getYearSummary(year) {
+      let income = 0;
+      let expense = 0;
       for (let m = 0; m < 12; m++) {
-        sum += getMonthTotal(year, m);
+        const ms = getMonthSummary(year, m);
+        income += ms.income;
+        expense += ms.expense;
       }
-      return sum;
+      income = Math.round(income * 100) / 100;
+      expense = Math.round(expense * 100) / 100;
+      return {
+        income,
+        expense,
+        net: Math.round((income - expense) * 100) / 100
+      };
     }
 
     function simpleHash(str) {
@@ -953,7 +1208,10 @@
       return email.trim().toLowerCase().replace(/[^a-z0-9]/g, '_');
     }
 
-    // Merge helper so existing laptop data automatically uploads to cloud without losing anything
+    function isValidEmail(email) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+    }
+
     function mergeExpenseObjects(cloudObj, localObj) {
       const merged = { ...(cloudObj || {}) };
       for (const [dateKey, localEntries] of Object.entries(localObj || {})) {
@@ -972,43 +1230,32 @@
     }
 
     // ============================================================================
-    // DIRECT FIRESTORE CONNECTION (No Anonymous Auth Required!)
+    // DIRECT FIRESTORE CONNECTION (Silent background sync, no "Cloud Connected" UI)
     // ============================================================================
-    function initCloudBackend() {
+    async function initCloudBackend() {
       try {
         if (
           CUSTOM_FIREBASE_CONFIG &&
           CUSTOM_FIREBASE_CONFIG.apiKey &&
           !CUSTOM_FIREBASE_CONFIG.apiKey.includes("PASTE_YOUR")
         ) {
+          const [{ initializeApp }, fsMod] = await Promise.all([
+            import("https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js"),
+            import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js")
+          ]);
+          firestoreApi = fsMod;
           const fbApp = initializeApp(CUSTOM_FIREBASE_CONFIG);
-          state.firestoreDb = getFirestore(fbApp);
+          state.firestoreDb = firestoreApi.getFirestore(fbApp);
           state.firebaseReady = true;
-          updateCloudStatusBadge(true);
-        } else {
-          console.warn("Firebase config keys not pasted yet!");
-          updateCloudStatusBadge(false);
         }
       } catch (err) {
-        console.error("Firestore initialization error:", err);
-        updateCloudStatusBadge(false);
-      }
-    }
-
-    function updateCloudStatusBadge(isConnected) {
-      const syncText = document.getElementById('syncIndicatorText');
-      if (!syncText) return;
-      if (isConnected) {
-        syncText.textContent = I18N[state.lang].cloudSynced;
-        syncText.className = "text-takaGreen-700 dark:text-takaGreen-400 font-bold";
-      } else {
-        syncText.textContent = "Local Mode Only (Paste Firebase Config in index.html)";
-        syncText.className = "text-red-600 dark:text-red-400 font-bold";
+        console.warn("Firestore unavailable, running with local storage:", err);
+        state.firebaseReady = false;
       }
     }
 
     function getAccountDocRef(emailKey) {
-      return doc(state.firestoreDb, 'taka_accounts', emailKey);
+      return firestoreApi.doc(state.firestoreDb, 'taka_accounts', emailKey);
     }
 
     function subscribeToAccountCloudData(emailKey) {
@@ -1016,43 +1263,43 @@
       if (state.unsubscribeSnapshot) {
         state.unsubscribeSnapshot();
       }
-
-      const docRef = getAccountDocRef(emailKey);
-      state.unsubscribeSnapshot = onSnapshot(
-        docRef,
-        (snap) => {
-          if (snap.exists()) {
-            const data = snap.data();
-            if (data.expensesJson) {
-              try {
-                const cloudExpenses = JSON.parse(data.expensesJson);
-                state.expenses = cloudExpenses;
-                saveLocalAccountCache(emailKey, state.expenses);
-                renderCurrentView();
-              } catch (e) {
-                console.error("Failed parsing cloud expenses JSON:", e);
+      try {
+        const docRef = getAccountDocRef(emailKey);
+        state.unsubscribeSnapshot = firestoreApi.onSnapshot(
+          docRef,
+          (snap) => {
+            if (snap.exists()) {
+              const data = snap.data();
+              if (data.expensesJson) {
+                try {
+                  const cloudExpenses = JSON.parse(data.expensesJson);
+                  state.expenses = cloudExpenses;
+                  saveLocalAccountCache(emailKey, state.expenses);
+                  renderCurrentView();
+                } catch (e) {
+                  console.error("Failed parsing cloud data:", e);
+                }
               }
             }
+          },
+          (error) => {
+            console.warn("Firestore listener warning:", error);
           }
-        },
-        (error) => {
-          console.error("Firestore read error (Check Firestore Rules):", error);
-        }
-      );
+        );
+      } catch (err) {
+        console.warn("Snapshot subscription skipped:", err);
+      }
     }
 
     async function persistAccountExpenses() {
       if (!state.currentUser) return;
       const emailKey = state.currentUser.emailKey;
-
-      // Save to local cache
       saveLocalAccountCache(emailKey, state.expenses);
 
-      // Save directly to Cloud Firestore
       if (state.firebaseReady && state.firestoreDb) {
         try {
           const docRef = getAccountDocRef(emailKey);
-          await setDoc(
+          await firestoreApi.setDoc(
             docRef,
             {
               email: state.currentUser.email,
@@ -1063,17 +1310,17 @@
             { merge: true }
           );
         } catch (err) {
-          console.error("Failed writing to Firestore:", err);
+          console.warn("Firestore write skipped (offline/local mode):", err);
         }
       }
     }
 
     function saveLocalAccountCache(emailKey, expensesObj) {
-      localStorage.setItem(`tmt_expenses_${emailKey}`, JSON.stringify(expensesObj));
+      safeStorage.set(`tmt_expenses_${emailKey}`, JSON.stringify(expensesObj));
     }
 
     function loadLocalAccountCache(emailKey) {
-      const raw = localStorage.getItem(`tmt_expenses_${emailKey}`);
+      const raw = safeStorage.get(`tmt_expenses_${emailKey}`);
       if (!raw) return {};
       try {
         return JSON.parse(raw);
@@ -1089,9 +1336,10 @@
       async init() {
         this.applyTheme();
         this.applyLanguage();
-        initCloudBackend();
+        renderCurrentView();
+        await initCloudBackend();
 
-        const savedSession = localStorage.getItem('tmt_active_user');
+        const savedSession = safeStorage.get('tmt_active_user');
         if (savedSession) {
           try {
             const parsed = JSON.parse(savedSession);
@@ -1102,30 +1350,40 @@
               this.updateHeaderUserUI();
               this.goToMonthsView();
 
-              // Sync with cloud immediately on boot without wiping either side
               if (state.firebaseReady && state.firestoreDb) {
-                const snap = await getDoc(getAccountDocRef(parsed.emailKey));
-                if (snap.exists() && snap.data().expensesJson) {
-                  const cloudData = JSON.parse(snap.data().expensesJson);
-                  state.expenses = mergeExpenseObjects(cloudData, localData);
+                try {
+                  const snap = await firestoreApi.getDoc(getAccountDocRef(parsed.emailKey));
+                  if (snap.exists() && snap.data().expensesJson) {
+                    const cloudData = JSON.parse(snap.data().expensesJson);
+                    state.expenses = mergeExpenseObjects(cloudData, localData);
+                  }
+                  await persistAccountExpenses();
+                  subscribeToAccountCloudData(parsed.emailKey);
+                  renderCurrentView();
+                } catch (err) {
+                  console.warn("Initial cloud sync skipped:", err);
                 }
-                await persistAccountExpenses();
-                subscribeToAccountCloudData(parsed.emailKey);
-                renderCurrentView();
               }
               return;
             }
-          } catch (e) {
-            localStorage.removeItem('tmt_active_user');
+          } catch {
+            safeStorage.remove('tmt_active_user');
           }
         }
 
         this.showHomeView();
       },
 
+      scrollToAuth() {
+        const el = document.getElementById('authSectionWrapper');
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      },
+
       toggleTheme() {
         state.theme = state.theme === 'light' ? 'dark' : 'light';
-        localStorage.setItem('tmt_theme', state.theme);
+        safeStorage.set('tmt_theme', state.theme);
         this.applyTheme();
       },
 
@@ -1137,19 +1395,19 @@
         if (state.theme === 'dark') {
           htmlEl.classList.add('dark');
           htmlEl.classList.remove('light');
-          sunIcon.classList.remove('hidden');
-          moonIcon.classList.add('hidden');
+          sunIcon?.classList.remove('hidden');
+          moonIcon?.classList.add('hidden');
         } else {
           htmlEl.classList.remove('dark');
           htmlEl.classList.add('light');
-          sunIcon.classList.add('hidden');
-          moonIcon.classList.remove('hidden');
+          sunIcon?.classList.add('hidden');
+          moonIcon?.classList.remove('hidden');
         }
       },
 
       toggleLanguage() {
         state.lang = state.lang === 'en' ? 'bn' : 'en';
-        localStorage.setItem('tmt_lang', state.lang);
+        safeStorage.set('tmt_lang', state.lang);
         this.applyLanguage();
         renderCurrentView();
       },
@@ -1168,34 +1426,68 @@
           langBadge.textContent = state.lang === 'en' ? 'বাংলা' : 'English';
         }
 
-        updateCloudStatusBadge(state.firebaseReady);
-        this.switchAuthTab(state.authMode);
+        if (state.authMode) {
+          this.updateAuthPanelCopy();
+        }
+        this.updateEntryFormUI();
       },
 
-      switchAuthTab(mode) {
+      openAuthPanel(mode) {
         state.authMode = mode;
+        const panel = document.getElementById('authFormPanel');
+        const alertBox = document.getElementById('authAlertBox');
+        if (alertBox) alertBox.classList.add('hidden');
+
+        if (panel) {
+          panel.classList.remove('hidden');
+        }
+
+        this.updateAuthPanelCopy();
+        const emailInput = document.getElementById('authEmailInput');
+        if (emailInput) {
+          setTimeout(() => emailInput.focus(), 120);
+        }
+        if (window.lucide) window.lucide.createIcons();
+      },
+
+      updateAuthPanelCopy() {
         const dict = I18N[state.lang];
-        const tabLoginBtn = document.getElementById('tabLoginBtn');
-        const tabSignupBtn = document.getElementById('tabSignupBtn');
+        const loginBtn = document.getElementById('chooseLoginBtn');
+        const signupBtn = document.getElementById('chooseSignupBtn');
         const heading = document.getElementById('authCardHeading');
         const subtext = document.getElementById('authCardSubtext');
         const submitText = document.getElementById('authSubmitBtnText');
-        const alertBox = document.getElementById('authAlertBox');
+        const pwdInput = document.getElementById('authPasswordInput');
 
-        if (alertBox) alertBox.classList.add('hidden');
+        const activeBtnClass = "py-4 px-5 rounded-2xl font-extrabold text-base border-2 border-takaGreen-700 dark:border-takaGreen-400 bg-takaGreen-700 text-creme-50 dark:bg-takaGreen-400 dark:text-obsidian-900 transition-all shadow-md flex items-center justify-center gap-2.5";
+        const idleBtnClass = "py-4 px-5 rounded-2xl font-extrabold text-base border-2 border-takaGreen-700/30 dark:border-takaGreen-400/35 bg-creme-50 hover:bg-creme-200/80 dark:bg-obsidian-800 dark:hover:bg-obsidian-700 text-takaGreen-900 dark:text-takaGreen-200 transition-all shadow-sm flex items-center justify-center gap-2.5";
 
-        if (mode === 'login') {
-          tabLoginBtn.className = "py-2.5 px-4 rounded-xl font-bold text-sm transition-all bg-takaGreen-700 text-creme-50 dark:bg-takaGreen-400 dark:text-obsidian-900 shadow";
-          tabSignupBtn.className = "py-2.5 px-4 rounded-xl font-bold text-sm transition-all text-takaGreen-900 dark:text-takaGreen-200 hover:bg-creme-300/50 dark:hover:bg-obsidian-700";
+        if (state.authMode === 'login') {
+          if (loginBtn) loginBtn.className = activeBtnClass;
+          if (signupBtn) signupBtn.className = idleBtnClass;
           if (heading) heading.textContent = dict.welcomeBackTitle;
           if (subtext) subtext.textContent = dict.welcomeBackSub;
           if (submitText) submitText.textContent = dict.loginContinueBtn;
-        } else {
-          tabSignupBtn.className = "py-2.5 px-4 rounded-xl font-bold text-sm transition-all bg-takaGreen-700 text-creme-50 dark:bg-takaGreen-400 dark:text-obsidian-900 shadow";
-          tabLoginBtn.className = "py-2.5 px-4 rounded-xl font-bold text-sm transition-all text-takaGreen-900 dark:text-takaGreen-200 hover:bg-creme-300/50 dark:hover:bg-obsidian-700";
+          if (pwdInput) pwdInput.setAttribute('autocomplete', 'current-password');
+        } else if (state.authMode === 'signup') {
+          if (signupBtn) signupBtn.className = activeBtnClass;
+          if (loginBtn) loginBtn.className = idleBtnClass;
           if (heading) heading.textContent = dict.createAccTitle;
           if (subtext) subtext.textContent = dict.createAccSub;
           if (submitText) submitText.textContent = dict.signupContinueBtn;
+          if (pwdInput) pwdInput.setAttribute('autocomplete', 'new-password');
+        }
+      },
+
+      togglePasswordVisibility() {
+        const pwdInput = document.getElementById('authPasswordInput');
+        const icon = document.getElementById('pwdEyeIcon');
+        if (!pwdInput) return;
+        const isPassword = pwdInput.type === 'password';
+        pwdInput.type = isPassword ? 'text' : 'password';
+        if (icon) {
+          icon.setAttribute('data-lucide', isPassword ? 'eye-off' : 'eye');
+          if (window.lucide) window.lucide.createIcons();
         }
       },
 
@@ -1204,21 +1496,31 @@
         if (!box) return;
         box.classList.remove('hidden');
         if (isError) {
-          box.className = "mb-4 p-3.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2.5 bg-red-500/15 border border-red-500/30 text-red-700 dark:text-red-300";
+          box.className = "p-3.5 rounded-xl text-xs sm:text-sm font-bold flex items-start gap-2.5 bg-red-500/15 border border-red-500/35 text-red-700 dark:text-red-300";
         } else {
-          box.className = "mb-4 p-3.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2.5 bg-takaGreen-500/15 border border-takaGreen-500/30 text-takaGreen-800 dark:text-takaGreen-300";
+          box.className = "p-3.5 rounded-xl text-xs sm:text-sm font-bold flex items-start gap-2.5 bg-takaGreen-500/15 border border-takaGreen-500/35 text-takaGreen-800 dark:text-takaGreen-300";
         }
-        box.innerHTML = `<span>${message}</span>`;
+        box.innerHTML = `<span>${escapeHtml(message)}</span>`;
       },
 
-      // Fixed Login & Signup Handler: Downloads Cloud Data FIRST and merges with any local data
+      // Strict Auth Handler: 1 Email = 1 Account, Strict Login vs Signup Validation
       async handleAuthSubmit(event) {
         event.preventDefault();
+        const dict = I18N[state.lang];
         const email = document.getElementById('authEmailInput').value.trim().toLowerCase();
         const password = document.getElementById('authPasswordInput').value;
+
+        if (!isValidEmail(email)) {
+          this.showAuthAlert(dict.errInvalidEmail, true);
+          return;
+        }
+        if (!password || password.length < 4) {
+          this.showAuthAlert(dict.errShortPassword, true);
+          return;
+        }
+
         const emailKey = sanitizeEmailKey(email);
         const passHash = simpleHash(password);
-
         const submitBtn = document.getElementById('authSubmitBtn');
         submitBtn.disabled = true;
 
@@ -1226,39 +1528,61 @@
           let cloudAccount = null;
           if (state.firebaseReady && state.firestoreDb) {
             try {
-              const snap = await getDoc(getAccountDocRef(emailKey));
+              const snap = await firestoreApi.getDoc(getAccountDocRef(emailKey));
               if (snap.exists()) {
                 cloudAccount = snap.data();
               }
             } catch (err) {
-              console.error("Cloud lookup failed:", err);
+              console.warn("Cloud lookup skipped:", err);
             }
           }
 
-          const localAccounts = JSON.parse(localStorage.getItem('tmt_accounts_registry') || '{}');
-          const existingAccount = cloudAccount || localAccounts[emailKey];
+          const localAccounts = JSON.parse(safeStorage.get('tmt_accounts_registry') || '{}');
+          const existingAccount = cloudAccount || localAccounts[emailKey] || null;
 
-          if (existingAccount && existingAccount.passwordHash && existingAccount.passwordHash !== passHash) {
-            this.showAuthAlert(
-              state.lang === 'bn'
-                ? "পাসওয়ার্ড সঠিক নয়। অনুগ্রহ করে সঠিক পাসওয়ার্ড দিন।"
-                : "Incorrect password for this account. Please try again."
-            );
-            submitBtn.disabled = false;
+          // SIGNUP MODE: Block duplicate email registration
+          if (state.authMode === 'signup') {
+            if (existingAccount) {
+              this.showAuthAlert(dict.errEmailExists, true);
+              return;
+            }
+
+            // Create brand new account
+            state.expenses = {};
+            localAccounts[emailKey] = { email, passwordHash: passHash };
+            safeStorage.set('tmt_accounts_registry', JSON.stringify(localAccounts));
+
+            state.currentUser = { emailKey, email, passwordHash: passHash };
+            safeStorage.set('tmt_active_user', JSON.stringify(state.currentUser));
+
+            await persistAccountExpenses();
+            subscribeToAccountCloudData(emailKey);
+            this.updateHeaderUserUI();
+            this.goToMonthsView();
             return;
           }
 
+          // LOGIN MODE: Require existing account & exact password match
+          if (!existingAccount) {
+            this.showAuthAlert(dict.errNoAccount, true);
+            return;
+          }
+
+          if (existingAccount.passwordHash !== passHash) {
+            this.showAuthAlert(dict.errWrongPassword, true);
+            return;
+          }
+
+          // Valid Login
           const cloudExpenses = cloudAccount?.expensesJson ? JSON.parse(cloudAccount.expensesJson) : {};
           const localExpenses = loadLocalAccountCache(emailKey);
-
-          // Safely combine cloud & local data so nothing is ever lost or overwritten with empty {}
           state.expenses = mergeExpenseObjects(cloudExpenses, localExpenses);
 
           localAccounts[emailKey] = { email, passwordHash: passHash };
-          localStorage.setItem('tmt_accounts_registry', JSON.stringify(localAccounts));
+          safeStorage.set('tmt_accounts_registry', JSON.stringify(localAccounts));
 
           state.currentUser = { emailKey, email, passwordHash: passHash };
-          localStorage.setItem('tmt_active_user', JSON.stringify(state.currentUser));
+          safeStorage.set('tmt_active_user', JSON.stringify(state.currentUser));
 
           await persistAccountExpenses();
           subscribeToAccountCloudData(emailKey);
@@ -1276,21 +1600,36 @@
         }
         state.currentUser = null;
         state.expenses = {};
-        localStorage.removeItem('tmt_active_user');
+        state.authMode = null;
+        safeStorage.remove('tmt_active_user');
+
+        const authPanel = document.getElementById('authFormPanel');
+        const authForm = document.getElementById('authForm');
+        const alertBox = document.getElementById('authAlertBox');
+        if (authPanel) authPanel.classList.add('hidden');
+        if (authForm) authForm.reset();
+        if (alertBox) alertBox.classList.add('hidden');
+
+        // Reset auth choice buttons to default idle state
+        const idleBtnClass = "py-4 px-5 rounded-2xl font-extrabold text-base border-2 border-takaGreen-700/30 dark:border-takaGreen-400/35 bg-creme-50 hover:bg-takaGreen-700 hover:text-creme-50 dark:bg-obsidian-800 dark:hover:bg-takaGreen-400 dark:hover:text-obsidian-900 text-takaGreen-900 dark:text-takaGreen-200 transition-all shadow-sm flex items-center justify-center gap-2.5";
+        const loginBtn = document.getElementById('chooseLoginBtn');
+        const signupBtn = document.getElementById('chooseSignupBtn');
+        if (loginBtn) loginBtn.className = idleBtnClass;
+        if (signupBtn) signupBtn.className = idleBtnClass;
+
         this.updateHeaderUserUI();
         this.showHomeView();
       },
 
       updateHeaderUserUI() {
-        const badge = document.getElementById('userStatusContainer');
-        const emailSpan = document.getElementById('navUserEmail');
+        const logoutBtn = document.getElementById('userLogoutBtn');
+        if (!logoutBtn) return;
         if (state.currentUser) {
-          badge.classList.remove('hidden');
-          badge.classList.add('flex');
-          emailSpan.textContent = state.currentUser.email;
+          logoutBtn.classList.remove('hidden');
+          logoutBtn.classList.add('flex');
         } else {
-          badge.classList.add('hidden');
-          badge.classList.remove('flex');
+          logoutBtn.classList.add('hidden');
+          logoutBtn.classList.remove('flex');
         }
       },
 
@@ -1346,6 +1685,69 @@
         renderCurrentView();
       },
 
+      setEntryType(type) {
+        state.entryType = type === 'income' ? 'income' : 'expense';
+        this.updateEntryFormUI();
+        if (window.lucide) window.lucide.createIcons();
+      },
+
+      updateEntryFormUI() {
+        const dict = I18N[state.lang];
+        const isIncome = state.entryType === 'income';
+
+        const btnExp = document.getElementById('typeBtnExpense');
+        const btnInc = document.getElementById('typeBtnIncome');
+        const heading = document.getElementById('entryFormHeading');
+        const sub = document.getElementById('entryFormSub');
+        const amtLabel = document.getElementById('entryAmountLabel');
+        const noteLabel = document.getElementById('entryNoteLabel');
+        const noteInput = document.getElementById('expenseNoteInput');
+        const prefix = document.getElementById('amountSymbolPrefix');
+        const submitBtn = document.getElementById('entrySubmitBtn');
+        const submitText = document.getElementById('entrySubmitBtnText');
+        const tagsContainer = document.getElementById('quickTagsContainer');
+
+        if (btnExp && btnInc) {
+          if (isIncome) {
+            btnInc.className = "py-2.5 px-3 rounded-xl font-extrabold text-xs sm:text-sm transition-all flex items-center justify-center gap-1.5 bg-emerald-600 dark:bg-takaGreen-400 text-white dark:text-obsidian-900 shadow";
+            btnExp.className = "py-2.5 px-3 rounded-xl font-extrabold text-xs sm:text-sm transition-all flex items-center justify-center gap-1.5 text-takaGreen-900 dark:text-takaGreen-200 hover:bg-creme-300/60 dark:hover:bg-obsidian-700";
+          } else {
+            btnExp.className = "py-2.5 px-3 rounded-xl font-extrabold text-xs sm:text-sm transition-all flex items-center justify-center gap-1.5 bg-rose-600 text-white shadow";
+            btnInc.className = "py-2.5 px-3 rounded-xl font-extrabold text-xs sm:text-sm transition-all flex items-center justify-center gap-1.5 text-takaGreen-900 dark:text-takaGreen-200 hover:bg-creme-300/60 dark:hover:bg-obsidian-700";
+          }
+        }
+
+        if (heading) heading.textContent = isIncome ? dict.enterIncomeHeading : dict.enterExpenseHeading;
+        if (sub) sub.textContent = isIncome ? dict.enterIncomeSub : dict.enterExpenseSub;
+        if (amtLabel) amtLabel.textContent = isIncome ? dict.takaIncomeAmountLabel : dict.takaExpenseAmountLabel;
+        if (noteLabel) noteLabel.textContent = isIncome ? dict.incomeNoteLabel : dict.expenseNoteLabel;
+        if (noteInput) noteInput.placeholder = isIncome ? dict.incomePlaceholder : dict.expensePlaceholder;
+
+        if (prefix) {
+          prefix.className = isIncome
+            ? "absolute left-4 top-1/2 -translate-y-1/2 text-2xl font-extrabold text-emerald-600 dark:text-emerald-400"
+            : "absolute left-4 top-1/2 -translate-y-1/2 text-2xl font-extrabold text-rose-600 dark:text-rose-400";
+        }
+
+        if (submitBtn) {
+          submitBtn.className = isIncome
+            ? "w-full py-3.5 sm:py-4 px-6 rounded-2xl font-extrabold text-sm sm:text-base bg-gradient-to-r from-emerald-700 to-emerald-600 hover:from-emerald-800 hover:to-emerald-700 dark:from-takaGreen-400 dark:to-emerald-400 dark:hover:from-takaGreen-300 dark:hover:to-emerald-300 text-creme-50 dark:text-obsidian-900 shadow-lg shadow-emerald-700/25 transition-all flex items-center justify-center gap-2"
+            : "w-full py-3.5 sm:py-4 px-6 rounded-2xl font-extrabold text-sm sm:text-base bg-gradient-to-r from-rose-600 to-rose-500 hover:from-rose-700 hover:to-rose-600 text-white shadow-lg shadow-rose-600/25 transition-all flex items-center justify-center gap-2";
+        }
+
+        if (submitText) submitText.textContent = isIncome ? dict.addIncomeBtn : dict.addExpenseBtn;
+
+        if (tagsContainer) {
+          const tags = isIncome ? dict.incomeTags : dict.expenseTags;
+          const tagClass = isIncome
+            ? "text-xs font-bold px-3 py-1.5 rounded-lg bg-emerald-600/10 hover:bg-emerald-600/20 dark:bg-emerald-400/15 dark:hover:bg-emerald-400/25 text-emerald-800 dark:text-emerald-300 transition-colors"
+            : "text-xs font-bold px-3 py-1.5 rounded-lg bg-rose-600/10 hover:bg-rose-600/20 dark:bg-rose-400/15 dark:hover:bg-rose-400/25 text-rose-800 dark:text-rose-300 transition-colors";
+          tagsContainer.innerHTML = tags
+            .map(tag => `<button type="button" onclick="app.fillQuickNote('${escapeJsString(tag)}')" class="${tagClass}">${escapeHtml(tag)}</button>`)
+            .join('');
+        }
+      },
+
       fillQuickNote(noteText) {
         const input = document.getElementById('expenseNoteInput');
         if (input) {
@@ -1354,7 +1756,7 @@
         }
       },
 
-      async handleAddExpense(event) {
+      async handleAddTransaction(event) {
         event.preventDefault();
         const amountEl = document.getElementById('expenseAmountInput');
         const noteEl = document.getElementById('expenseNoteInput');
@@ -1363,7 +1765,8 @@
         if (isNaN(rawAmount) || rawAmount <= 0) return;
 
         const dict = I18N[state.lang];
-        const note = noteEl.value.trim() || dict.wholeDayDefaultNote;
+        const isIncome = state.entryType === 'income';
+        const note = noteEl.value.trim() || (isIncome ? dict.defaultIncomeNote : dict.defaultExpenseNote);
         const dateKey = makeDateKey(state.selectedYear, state.selectedMonth, state.selectedDay);
 
         if (!state.expenses[dateKey]) {
@@ -1372,6 +1775,7 @@
 
         state.expenses[dateKey].push({
           id: 'tx_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          type: state.entryType,
           amount: Math.round(rawAmount * 100) / 100,
           note,
           timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
@@ -1385,7 +1789,7 @@
         await persistAccountExpenses();
       },
 
-      async deleteExpenseEntry(dateKey, entryId) {
+      async deleteTransactionEntry(dateKey, entryId) {
         if (!state.expenses[dateKey]) return;
         state.expenses[dateKey] = state.expenses[dateKey].filter(item => item.id !== entryId);
         if (state.expenses[dateKey].length === 0) {
@@ -1395,6 +1799,31 @@
         await persistAccountExpenses();
       }
     };
+
+    // ============================================================================
+    // VIEW RENDERERS
+    // ============================================================================
+    function applyBannerNetStyling(cardEl, labelEl, valueEl, netVal, baseTitle) {
+      const statusText = getNetLabel(netVal);
+      if (labelEl) {
+        labelEl.textContent = `${baseTitle} • ${statusText}`;
+      }
+      if (valueEl) {
+        valueEl.textContent = formatSignedTaka(netVal);
+      }
+      if (cardEl && valueEl) {
+        if (netVal > 0) {
+          cardEl.className = "bg-takaGreen-500/25 border border-takaGreen-400/50 backdrop-blur-md rounded-2xl px-4 py-3.5";
+          valueEl.className = "text-xl sm:text-2xl lg:text-3xl font-extrabold text-takaGreen-200 tabular-nums mt-0.5 block";
+        } else if (netVal < 0) {
+          cardEl.className = "bg-rose-500/25 border border-rose-400/50 backdrop-blur-md rounded-2xl px-4 py-3.5";
+          valueEl.className = "text-xl sm:text-2xl lg:text-3xl font-extrabold text-rose-200 tabular-nums mt-0.5 block";
+        } else {
+          cardEl.className = "bg-white/10 border border-white/25 backdrop-blur-md rounded-2xl px-4 py-3.5";
+          valueEl.className = "text-xl sm:text-2xl lg:text-3xl font-extrabold text-white tabular-nums mt-0.5 block";
+        }
+      }
+    }
 
     function renderCurrentView() {
       const viewHome = document.getElementById('viewHome');
@@ -1441,7 +1870,7 @@
       const dayStr = formatYearOrDay(state.selectedDay);
 
       let html = `
-        <button onclick="app.showHomeView()" class="hover:text-takaGreen-600 dark:hover:text-takaGreen-400 flex items-center gap-1">
+        <button type="button" onclick="app.showHomeView()" class="hover:text-takaGreen-600 dark:hover:text-takaGreen-400 flex items-center gap-1">
           <i data-lucide="home" class="w-4 h-4"></i>
           <span>${dict.homeCrumb}</span>
         </button>
@@ -1450,7 +1879,7 @@
       if (state.currentView === 'months' || state.currentView === 'days' || state.currentView === 'dayInput') {
         html += `
           <i data-lucide="chevron-right" class="w-4 h-4 opacity-50"></i>
-          <button onclick="app.goToMonthsView()" class="${state.currentView === 'months' ? 'text-takaGreen-700 dark:text-takaGreen-400 underline underline-offset-4' : 'hover:text-takaGreen-600 dark:hover:text-takaGreen-400'}">
+          <button type="button" onclick="app.goToMonthsView()" class="${state.currentView === 'months' ? 'text-takaGreen-700 dark:text-takaGreen-400 underline underline-offset-4' : 'hover:text-takaGreen-600 dark:hover:text-takaGreen-400'}">
             ${dict.monthsCrumb} (${yearStr})
           </button>
         `;
@@ -1459,7 +1888,7 @@
       if (state.currentView === 'days' || state.currentView === 'dayInput') {
         html += `
           <i data-lucide="chevron-right" class="w-4 h-4 opacity-50"></i>
-          <button onclick="app.goToDaysView(${state.selectedMonth})" class="${state.currentView === 'days' ? 'text-takaGreen-700 dark:text-takaGreen-400 underline underline-offset-4' : 'hover:text-takaGreen-600 dark:hover:text-takaGreen-400'}">
+          <button type="button" onclick="app.goToDaysView(${state.selectedMonth})" class="${state.currentView === 'days' ? 'text-takaGreen-700 dark:text-takaGreen-400 underline underline-offset-4' : 'hover:text-takaGreen-600 dark:hover:text-takaGreen-400'}">
             ${monthName}
           </button>
         `;
@@ -1479,8 +1908,18 @@
 
     function renderMonthsPage() {
       const dict = I18N[state.lang];
+      const yearSum = getYearSummary(state.selectedYear);
+
       document.getElementById('selectedYearDisplay').textContent = formatYearOrDay(state.selectedYear);
-      document.getElementById('yearGrandTotalBadge').textContent = formatTaka(getYearTotal(state.selectedYear));
+      document.getElementById('yearIncomeBadge').textContent = `+${formatTaka(yearSum.income)}`;
+      document.getElementById('yearExpenseBadge').textContent = `-${formatTaka(yearSum.expense)}`;
+      applyBannerNetStyling(
+        document.getElementById('yearNetCard'),
+        document.getElementById('yearNetLabel'),
+        document.getElementById('yearNetBadge'),
+        yearSum.net,
+        dict.annualNetLabel
+      );
 
       const grid = document.getElementById('monthsGridContainer');
       const now = new Date();
@@ -1489,18 +1928,24 @@
       let cardsHtml = '';
       for (let m = 0; m < 12; m++) {
         const monthName = dict.monthsNames[m];
-        const monthTotal = getMonthTotal(state.selectedYear, m);
+        const ms = getMonthSummary(state.selectedYear, m);
         const daysCount = getDaysInMonth(state.selectedYear, m);
-        const activeDays = getMonthActiveDaysCount(state.selectedYear, m);
         const isCurrentMonth = isCurrentYear && now.getMonth() === m;
 
+        const netBadgeClass = ms.net > 0
+          ? 'bg-emerald-500 text-obsidian-900'
+          : ms.net < 0
+            ? 'bg-rose-500 text-white'
+            : 'bg-obsidian-900/80 text-takaGreen-200 border border-takaGreen-400/30';
+
         cardsHtml += `
-          <div onclick="app.goToDaysView(${m})" 
+          <div onclick="app.goToDaysView(${m})"
             class="glass-card-light rounded-3xl overflow-hidden cursor-pointer card-hover group flex flex-col justify-between ${isCurrentMonth ? 'ring-2 ring-takaGreen-500 dark:ring-takaGreen-400' : ''}">
+
             <div class="relative h-36 overflow-hidden">
-              <img src="${MONTH_IMAGES[m]}" alt="${monthName}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
-              <div class="absolute inset-0 bg-gradient-to-t from-obsidian-900/90 via-obsidian-900/35 to-transparent"></div>
-              <div class="absolute top-3 left-3 right-3 flex items-center justify-between">
+              <img src="${MONTH_IMAGES[m]}" alt="${monthName}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+              <div class="absolute inset-0 bg-gradient-to-t from-obsidian-900/92 via-obsidian-900/40 to-transparent"></div>
+              <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
                 <span class="px-2.5 py-1 rounded-lg bg-obsidian-900/75 text-creme-50 text-xs font-bold backdrop-blur-md">
                   ${formatYearOrDay(daysCount)} ${dict.daysOfMonthLabel}
                 </span>
@@ -1510,25 +1955,41 @@
                   </span>
                 ` : ''}
               </div>
-              <div class="absolute bottom-3 left-4 right-4 flex items-center justify-between gap-2">
-                <h3 class="text-2xl font-extrabold text-white tracking-tight">${monthName}</h3>
-                <span class="px-3.5 py-1.5 rounded-xl font-extrabold text-base sm:text-lg shadow-md ${monthTotal > 0 ? 'bg-takaGreen-500 text-obsidian-900' : 'bg-obsidian-900/80 text-takaGreen-300 border border-takaGreen-400/30'}">
-                  ${formatTaka(monthTotal)}
+              <div class="absolute bottom-3 left-4 right-4 flex items-end justify-between gap-2">
+                <h3 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">${monthName}</h3>
+                <span class="px-3 py-1 rounded-xl font-extrabold text-xs sm:text-sm shadow-md tabular-nums ${netBadgeClass}">
+                  ${getNetLabel(ms.net)}: ${formatSignedTaka(ms.net)}
                 </span>
               </div>
             </div>
-            <div class="p-5 flex items-center justify-between">
-              <div class="text-xs sm:text-sm font-bold text-takaGreen-800/80 dark:text-takaGreen-300/80">
-                ${activeDays > 0 
-                  ? `<span class="text-takaGreen-700 dark:text-takaGreen-400 font-extrabold">${formatYearOrDay(activeDays)}</span> ${dict.activeDaysLabel}`
-                  : `<span>${dict.noSpendYet}</span>`
-                }
+
+            <div class="p-4 sm:p-5 space-y-3.5">
+              <!-- Income & Expense Row -->
+              <div class="grid grid-cols-2 gap-2.5">
+                <div class="rounded-xl bg-emerald-600/10 dark:bg-emerald-500/15 border border-emerald-600/20 dark:border-emerald-400/20 px-3 py-2">
+                  <span class="text-[11px] font-bold text-emerald-800/80 dark:text-emerald-300/80 block">${dict.shortIncomeLabel}</span>
+                  <span class="text-sm sm:text-base font-extrabold text-emerald-700 dark:text-emerald-400 tabular-nums">+${formatTaka(ms.income)}</span>
+                </div>
+                <div class="rounded-xl bg-rose-600/10 dark:bg-rose-500/15 border border-rose-600/20 dark:border-rose-400/20 px-3 py-2">
+                  <span class="text-[11px] font-bold text-rose-800/80 dark:text-rose-300/80 block">${dict.shortExpenseLabel}</span>
+                  <span class="text-sm sm:text-base font-extrabold text-rose-700 dark:text-rose-400 tabular-nums">-${formatTaka(ms.expense)}</span>
+                </div>
               </div>
-              <div class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-extrabold text-takaGreen-700 dark:text-takaGreen-400 group-hover:translate-x-1 transition-transform">
-                <span>${dict.clickToOpenDays}</span>
-                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+
+              <div class="flex items-center justify-between pt-1">
+                <div class="text-xs font-bold text-takaGreen-800/80 dark:text-takaGreen-300/80">
+                  ${ms.activeDays > 0
+                    ? `<span class="text-takaGreen-700 dark:text-takaGreen-400 font-extrabold">${formatYearOrDay(ms.activeDays)}</span> ${dict.activeDaysLabel}`
+                    : `<span>${dict.noActivityYet}</span>`
+                  }
+                </div>
+                <div class="inline-flex items-center gap-1 text-xs sm:text-sm font-extrabold text-takaGreen-700 dark:text-takaGreen-400 group-hover:translate-x-1 transition-transform">
+                  <span>${dict.clickToOpenDays}</span>
+                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </div>
               </div>
             </div>
+
           </div>
         `;
       }
@@ -1540,11 +2001,19 @@
       const dict = I18N[state.lang];
       const monthName = dict.monthsNames[state.selectedMonth];
       const yearStr = formatYearOrDay(state.selectedYear);
-      const monthTotal = getMonthTotal(state.selectedYear, state.selectedMonth);
+      const ms = getMonthSummary(state.selectedYear, state.selectedMonth);
 
       document.getElementById('daysHeaderImage').src = MONTH_IMAGES[state.selectedMonth];
       document.getElementById('daysViewMonthTitle').textContent = `${monthName} ${yearStr}`;
-      document.getElementById('daysViewMonthTotal').textContent = formatTaka(monthTotal);
+      document.getElementById('daysViewMonthIncome').textContent = `+${formatTaka(ms.income)}`;
+      document.getElementById('daysViewMonthExpense').textContent = `-${formatTaka(ms.expense)}`;
+      applyBannerNetStyling(
+        document.getElementById('daysViewMonthNetCard'),
+        document.getElementById('daysViewMonthNetLabel'),
+        document.getElementById('daysViewMonthNet'),
+        ms.net,
+        dict.wholeMonthNetLabel
+      );
 
       const weekdayRow = document.getElementById('weekdayHeaderGrid');
       weekdayRow.innerHTML = dict.weekdaysShort.map(dayName => `<div>${dayName}</div>`).join('');
@@ -1558,26 +2027,31 @@
 
       let html = '';
       for (let empty = 0; empty < firstWeekday; empty++) {
-        html += `<div class="hidden lg:block rounded-2xl bg-creme-200/30 dark:bg-obsidian-800/30 border border-dashed border-takaGreen-700/10 dark:border-takaGreen-400/10 min-h-[120px]"></div>`;
+        html += `<div class="hidden lg:block rounded-2xl bg-creme-200/30 dark:bg-obsidian-800/30 border border-dashed border-takaGreen-700/10 dark:border-takaGreen-400/10 min-h-[140px]"></div>`;
       }
 
       for (let d = 1; d <= totalDays; d++) {
-        const dayTotal = getDayTotal(state.selectedYear, state.selectedMonth, d);
+        const ds = getDaySummary(state.selectedYear, state.selectedMonth, d);
         const weekdayIndex = new Date(state.selectedYear, state.selectedMonth, d).getDay();
         const weekdayShort = dict.weekdaysShort[weekdayIndex];
         const isToday = isThisMonthAndYear && now.getDate() === d;
-        const dateKey = makeDateKey(state.selectedYear, state.selectedMonth, d);
-        const entriesCount = (state.expenses[dateKey] || []).length;
+        const hasActivity = ds.count > 0;
+
+        const netChipClass = ds.net > 0
+          ? 'bg-emerald-600/15 text-emerald-800 dark:bg-emerald-400/20 dark:text-emerald-300'
+          : ds.net < 0
+            ? 'bg-rose-600/15 text-rose-800 dark:bg-rose-400/20 dark:text-rose-300'
+            : 'bg-creme-200/80 dark:bg-obsidian-800 text-takaGreen-800/70 dark:text-takaGreen-300/70';
 
         html += `
-          <div onclick="app.goToDayInputView(${d})" 
-            class="glass-card-light rounded-2xl p-4 cursor-pointer card-hover flex flex-col justify-between min-h-[124px] relative overflow-hidden group ${
+          <div onclick="app.goToDayInputView(${d})"
+            class="glass-card-light rounded-2xl p-3.5 cursor-pointer card-hover flex flex-col justify-between min-h-[140px] relative overflow-hidden group ${
               isToday ? 'ring-2 ring-takaGreen-600 dark:ring-takaGreen-400' : ''
-            } ${dayTotal > 0 ? 'bg-takaGreen-50/90 dark:bg-takaGreen-950/40' : ''}">
-            <img src="${MONTH_IMAGES[state.selectedMonth]}" alt="" class="w-12 h-12 rounded-full object-cover absolute -bottom-3 -right-3 opacity-15 group-hover:scale-125 transition-transform pointer-events-none" />
-            <div class="flex items-start justify-between gap-2">
+            } ${hasActivity ? 'bg-takaGreen-50/75 dark:bg-takaGreen-950/35' : ''}">
+
+            <div class="flex items-center justify-between gap-2">
               <div class="flex items-center gap-2">
-                <span class="w-9 h-9 rounded-xl flex items-center justify-center font-extrabold text-base ${
+                <span class="w-8 h-8 rounded-xl flex items-center justify-center font-extrabold text-sm ${
                   isToday
                     ? 'bg-takaGreen-700 text-creme-50 dark:bg-takaGreen-400 dark:text-obsidian-900 shadow'
                     : 'bg-creme-200 dark:bg-obsidian-700 text-takaGreen-950 dark:text-takaGreen-200'
@@ -1589,23 +2063,34 @@
                   ${isToday ? `<span class="text-[10px] font-extrabold uppercase text-takaGreen-600 dark:text-takaGreen-300">${state.lang === 'bn' ? 'আজ' : 'Today'}</span>` : ''}
                 </div>
               </div>
-              <span class="px-2.5 py-1 rounded-lg font-extrabold text-xs sm:text-sm ${
-                dayTotal > 0
-                  ? 'bg-takaGreen-600 text-creme-50 dark:bg-takaGreen-400 dark:text-obsidian-900 shadow-sm'
-                  : 'bg-creme-200/80 dark:bg-obsidian-800 text-takaGreen-800/70 dark:text-takaGreen-300/70'
-              }">
-                ${formatTaka(dayTotal)}
-              </span>
+
+              ${hasActivity ? `
+                <span class="px-2 py-0.5 rounded-lg font-extrabold text-[11px] tabular-nums ${netChipClass}">
+                  ${formatSignedTaka(ds.net)}
+                </span>
+              ` : `
+                <i data-lucide="plus-circle" class="w-4 h-4 text-takaGreen-600/70 dark:text-takaGreen-400/70 group-hover:scale-110 transition-transform"></i>
+              `}
             </div>
-            <div class="mt-4 flex items-center justify-between text-xs font-bold text-takaGreen-800/75 dark:text-takaGreen-300/75">
-              <span>
-                ${entriesCount > 0 
-                  ? `${formatYearOrDay(entriesCount)} ${dict.entriesWord}`
-                  : (state.lang === 'bn' ? 'খরচ যোগ করুন' : 'Tap to add Taka')
-                }
-              </span>
-              <i data-lucide="plus-circle" class="w-4 h-4 text-takaGreen-600 dark:text-takaGreen-400 group-hover:scale-110 transition-transform"></i>
+
+            <!-- Daily Income / Expense Breakdown -->
+            <div class="mt-3 space-y-1 text-xs font-bold tabular-nums">
+              ${hasActivity ? `
+                <div class="flex items-center justify-between text-emerald-700 dark:text-emerald-400">
+                  <span class="opacity-80">${dict.shortIncomeLabel}:</span>
+                  <span>+${formatTaka(ds.income)}</span>
+                </div>
+                <div class="flex items-center justify-between text-rose-700 dark:text-rose-400">
+                  <span class="opacity-80">${dict.shortExpenseLabel}:</span>
+                  <span>-${formatTaka(ds.expense)}</span>
+                </div>
+              ` : `
+                <div class="text-[11px] text-takaGreen-800/60 dark:text-takaGreen-300/60 pt-2">
+                  ${state.lang === 'bn' ? 'আয় / খরচ যোগ করুন' : 'Tap to add entry'}
+                </div>
+              `}
             </div>
+
           </div>
         `;
       }
@@ -1623,57 +2108,124 @@
 
       const dateKey = makeDateKey(state.selectedYear, state.selectedMonth, state.selectedDay);
       const entries = state.expenses[dateKey] || [];
-      const dayTotal = getDayTotal(state.selectedYear, state.selectedMonth, state.selectedDay);
-      const monthTotal = getMonthTotal(state.selectedYear, state.selectedMonth);
+      const ds = getDaySummary(state.selectedYear, state.selectedMonth, state.selectedDay);
+      const ms = getMonthSummary(state.selectedYear, state.selectedMonth);
 
       document.getElementById('dayInputBannerImg').src = MONTH_IMAGES[state.selectedMonth];
       document.getElementById('dayInputWeekdayBadge').textContent = weekdayFull;
       document.getElementById('dayInputFullDateTitle').textContent = `${dayStr} ${monthName} ${yearStr}`;
-      document.getElementById('dayInputTopTotal').textContent = formatTaka(dayTotal);
-      document.getElementById('dayEntriesCountBadge').textContent = `${formatYearOrDay(entries.length)} ${dict.entriesWord}`;
-      document.getElementById('dayBottomGrandTotal').textContent = formatTaka(dayTotal);
-      document.getElementById('dayBottomDateSub').textContent = `${dayStr} ${monthName} ${yearStr}`;
-      document.getElementById('dayViewRunningMonthTotal').textContent = `${monthName}: ${formatTaka(monthTotal)}`;
 
+      // Top Daily Summary
+      document.getElementById('dayInputTopIncome').textContent = `+${formatTaka(ds.income)}`;
+      document.getElementById('dayInputTopExpense').textContent = `-${formatTaka(ds.expense)}`;
+      applyBannerNetStyling(
+        document.getElementById('dayInputTopNetCard'),
+        document.getElementById('dayInputTopNetLabel'),
+        document.getElementById('dayInputTopNet'),
+        ds.net,
+        dict.dayNetTopLabel
+      );
+
+      // Update Entry Form Labels & Quick Tags
+      app.updateEntryFormUI();
+
+      // Entries Count
+      document.getElementById('dayEntriesCountBadge').textContent = `${formatYearOrDay(entries.length)} ${dict.entriesWord}`;
+
+      // Bottom Daily Summary Cards
+      document.getElementById('dayBottomIncomeTotal').textContent = `+${formatTaka(ds.income)}`;
+      document.getElementById('dayBottomExpenseTotal').textContent = `-${formatTaka(ds.expense)}`;
+      const netBox = document.getElementById('dayBottomNetBox');
+      const netLabel = document.getElementById('dayBottomNetLabel');
+      const netTotal = document.getElementById('dayBottomNetTotal');
+
+      if (netLabel) netLabel.textContent = getNetLabel(ds.net);
+      if (netTotal) netTotal.textContent = formatSignedTaka(ds.net);
+      if (netBox) {
+        if (ds.net > 0) {
+          netBox.className = "rounded-2xl bg-gradient-to-br from-emerald-700 to-takaGreen-600 dark:from-takaGreen-500 dark:to-emerald-400 p-4 text-creme-50 dark:text-obsidian-900 shadow-lg";
+        } else if (ds.net < 0) {
+          netBox.className = "rounded-2xl bg-gradient-to-br from-rose-700 to-rose-600 dark:from-rose-500 dark:to-rose-400 p-4 text-white shadow-lg";
+        } else {
+          netBox.className = "rounded-2xl bg-creme-200 dark:bg-obsidian-700 border border-takaGreen-700/20 dark:border-takaGreen-400/25 p-4 text-takaGreen-950 dark:text-white";
+        }
+      }
+
+      // Running Whole Month Context Bar
+      document.getElementById('dayViewMonthContextTitle').textContent = `${monthName} ${yearStr} • ${dict.runningMonthTitle}`;
+      document.getElementById('dayViewRunningMonthIncome').textContent = `+${formatTaka(ms.income)}`;
+      document.getElementById('dayViewRunningMonthExpense').textContent = `-${formatTaka(ms.expense)}`;
+      const runNetLabel = document.getElementById('dayViewRunningMonthNetLabel');
+      const runNetVal = document.getElementById('dayViewRunningMonthNet');
+      if (runNetLabel) runNetLabel.textContent = `${getNetLabel(ms.net)}:`;
+      if (runNetVal) {
+        runNetVal.textContent = formatSignedTaka(ms.net);
+        runNetVal.className = ms.net > 0
+          ? "text-emerald-700 dark:text-emerald-400 font-extrabold tabular-nums sm:block"
+          : ms.net < 0
+            ? "text-rose-700 dark:text-rose-400 font-extrabold tabular-nums sm:block"
+            : "text-takaGreen-900 dark:text-white font-extrabold tabular-nums sm:block";
+      }
+
+      // Entries List
       const listContainer = document.getElementById('dayEntriesListContainer');
       if (entries.length === 0) {
         listContainer.innerHTML = `
-          <div class="rounded-2xl border border-dashed border-takaGreen-700/25 dark:border-takaGreen-400/25 p-8 text-center space-y-3">
-            <img src="https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=300&q=80" alt="Empty Ledger" class="w-16 h-16 rounded-2xl object-cover mx-auto opacity-75" />
-            <p class="text-sm font-bold text-takaGreen-800/80 dark:text-takaGreen-300/80 max-w-md mx-auto">
+          <div class="rounded-2xl border border-dashed border-takaGreen-700/25 dark:border-takaGreen-400/25 p-6 sm:p-8 text-center space-y-3">
+            <div class="w-12 h-12 rounded-2xl bg-takaGreen-600/15 dark:bg-takaGreen-400/15 text-takaGreen-700 dark:text-takaGreen-400 flex items-center justify-center mx-auto">
+              <i data-lucide="wallet" class="w-6 h-6"></i>
+            </div>
+            <p class="text-xs sm:text-sm font-bold text-takaGreen-800/80 dark:text-takaGreen-300/80 max-w-md mx-auto">
               ${dict.emptyDayEntries}
             </p>
           </div>
         `;
       } else {
         listContainer.innerHTML = entries
-          .map((item, idx) => `
-            <div class="flex items-center justify-between gap-3 p-4 rounded-2xl bg-creme-50 dark:bg-obsidian-800/90 border border-takaGreen-700/15 dark:border-takaGreen-400/20 shadow-sm">
-              <div class="flex items-center gap-3.5">
-                <span class="w-8 h-8 rounded-xl bg-takaGreen-600/15 dark:bg-takaGreen-400/20 text-takaGreen-800 dark:text-takaGreen-300 font-extrabold text-xs flex items-center justify-center">
-                  #${formatYearOrDay(idx + 1)}
-                </span>
-                <div>
-                  <h4 class="font-extrabold text-sm sm:text-base text-takaGreen-950 dark:text-white">
-                    ${escapeHtml(item.note)}
-                  </h4>
-                  <span class="text-xs font-semibold text-takaGreen-700/75 dark:text-takaGreen-400/75">
-                    ${item.timestamp || ''}
+          .map((item, idx) => {
+            const isIncome = getEntryType(item) === 'income';
+            const badgeClass = isIncome
+              ? 'bg-emerald-600/15 dark:bg-emerald-400/20 text-emerald-800 dark:text-emerald-300'
+              : 'bg-rose-600/15 dark:bg-rose-400/20 text-rose-800 dark:text-rose-300';
+            const amtClass = isIncome
+              ? 'text-emerald-700 dark:text-emerald-400'
+              : 'text-rose-700 dark:text-rose-400';
+            const sign = isIncome ? '+' : '-';
+            const badgeText = isIncome ? dict.incomeBadge : dict.expenseBadge;
+
+            return `
+              <div class="flex items-center justify-between gap-3 p-3.5 sm:p-4 rounded-2xl bg-creme-50 dark:bg-obsidian-800/90 border border-takaGreen-700/15 dark:border-takaGreen-400/20 shadow-sm">
+                <div class="flex items-center gap-3 min-w-0">
+                  <span class="w-8 h-8 shrink-0 rounded-xl ${badgeClass} font-extrabold text-xs flex items-center justify-center">
+                    #${formatYearOrDay(idx + 1)}
                   </span>
+                  <div class="min-w-0">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <h4 class="font-extrabold text-sm sm:text-base text-takaGreen-950 dark:text-white break-words">
+                        ${escapeHtml(item.note)}
+                      </h4>
+                      <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase ${badgeClass}">
+                        ${badgeText}
+                      </span>
+                    </div>
+                    <span class="text-xs font-semibold text-takaGreen-700/75 dark:text-takaGreen-400/75">
+                      ${escapeHtml(item.timestamp || '')}
+                    </span>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+                  <span class="text-base sm:text-lg font-extrabold tabular-nums ${amtClass}">
+                    ${sign}${formatTaka(item.amount)}
+                  </span>
+                  <button type="button" onclick="app.deleteTransactionEntry('${dateKey}', '${item.id}')"
+                    class="p-2 rounded-xl hover:bg-red-500/15 text-red-600 dark:text-red-400 transition-colors"
+                    title="${dict.deleteEntryTitle}">
+                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                  </button>
                 </div>
               </div>
-              <div class="flex items-center gap-3">
-                <span class="text-lg sm:text-xl font-extrabold text-takaGreen-800 dark:text-takaGreen-300">
-                  ${formatTaka(item.amount)}
-                </span>
-                <button onclick="app.deleteExpenseEntry('${dateKey}', '${item.id}')" 
-                  class="p-2 rounded-xl hover:bg-red-500/15 text-red-600 dark:text-red-400 transition-colors"
-                  title="${dict.deleteEntryTitle}">
-                  <i data-lucide="trash-2" class="w-4 h-4"></i>
-                </button>
-              </div>
-            </div>
-          `)
+            `;
+          })
           .join('');
       }
     }
@@ -1687,15 +2239,20 @@
         .replace(/'/g, '&#039;');
     }
 
+    function escapeJsString(str) {
+      return String(str || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    }
+
     window.app = app;
     window.addEventListener('DOMContentLoaded', () => {
       app.init();
     });
   </script>
+
   <script>
-    if ('serviceWorker' in navigator) {
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('/sw.js').catch(() => {});
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
       });
     }
   </script>
