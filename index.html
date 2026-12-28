@@ -403,12 +403,11 @@
     <section id="viewMonths" class="hidden space-y-6 sm:space-y-8">
 
       <!-- Top Year Hero Banner (Fluid height so mobile never clips or overlaps) -->
-      <div class="relative rounded-3xl overflow-hidden border border-takaGreen-700/20 dark:border-takaGreen-400/25 shadow-xl">
-        <img src="https://images.unsplash.com/photo-1554224154-26032ffc0d07?auto=format&fit=crop&w=1600&q=80"
-             alt="Yearly Financial Overview"
-             class="absolute inset-0 w-full h-full object-cover" />
-        <div class="absolute inset-0 bg-gradient-to-br from-obsidian-900/92 via-obsidian-900/82 to-obsidian-900/70"></div>
+     <div class="relative rounded-3xl overflow-hidden bg-black border border-takaGreen-700/20 dark:border-takaGreen-400/25 shadow-xl">
 
+
+
+       
         <div class="relative z-10 p-5 sm:p-8 space-y-6">
 
           <!-- Top Row: Step Pill + Year Selector -->
@@ -475,12 +474,11 @@
     <section id="viewDays" class="hidden space-y-6 sm:space-y-8">
 
       <!-- Selected Month Banner (Fluid height for mobile safety) -->
-      <div class="relative rounded-3xl overflow-hidden border border-takaGreen-700/20 dark:border-takaGreen-400/25 shadow-xl">
-        <img id="daysHeaderImage" src="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=1600&q=80"
-             alt="Month Banner"
-             class="absolute inset-0 w-full h-full object-cover" />
-        <div class="absolute inset-0 bg-gradient-to-br from-obsidian-900/92 via-obsidian-900/82 to-obsidian-900/65"></div>
+     <div class="relative rounded-3xl overflow-hidden bg-black border border-takaGreen-700/20 dark:border-takaGreen-400/25 shadow-xl">
 
+
+
+       
         <div class="relative z-10 p-5 sm:p-8 space-y-6">
 
           <div class="flex flex-wrap items-center justify-between gap-3">
@@ -557,12 +555,13 @@
     <section id="viewDayInput" class="hidden space-y-6 sm:space-y-8">
 
       <!-- Top Day Banner (Fluid height for mobile safety) -->
-      <div class="relative rounded-3xl overflow-hidden border border-takaGreen-700/20 dark:border-takaGreen-400/25 shadow-xl">
-        <img id="dayInputBannerImg" src="https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=1600&q=80"
-             alt="Daily Taka Input Banner"
-             class="absolute inset-0 w-full h-full object-cover" />
-        <div class="absolute inset-0 bg-gradient-to-br from-obsidian-900/92 via-obsidian-900/82 to-obsidian-900/65"></div>
+     <div class="relative rounded-3xl overflow-hidden bg-black border border-takaGreen-700/20 dark:border-takaGreen-400/25 shadow-xl">
 
+
+
+
+
+       
         <div class="relative z-10 p-5 sm:p-8 space-y-5">
 
           <div class="flex flex-wrap items-center justify-between gap-2.5">
@@ -2003,7 +2002,7 @@
       const yearStr = formatYearOrDay(state.selectedYear);
       const ms = getMonthSummary(state.selectedYear, state.selectedMonth);
 
-      document.getElementById('daysHeaderImage').src = MONTH_IMAGES[state.selectedMonth];
+      
       document.getElementById('daysViewMonthTitle').textContent = `${monthName} ${yearStr}`;
       document.getElementById('daysViewMonthIncome').textContent = `+${formatTaka(ms.income)}`;
       document.getElementById('daysViewMonthExpense').textContent = `-${formatTaka(ms.expense)}`;
@@ -2111,7 +2110,7 @@
       const ds = getDaySummary(state.selectedYear, state.selectedMonth, state.selectedDay);
       const ms = getMonthSummary(state.selectedYear, state.selectedMonth);
 
-      document.getElementById('dayInputBannerImg').src = MONTH_IMAGES[state.selectedMonth];
+      
       document.getElementById('dayInputWeekdayBadge').textContent = weekdayFull;
       document.getElementById('dayInputFullDateTitle').textContent = `${dayStr} ${monthName} ${yearStr}`;
 
